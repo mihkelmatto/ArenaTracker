@@ -1,6 +1,11 @@
 running from cmd
 
+cli
 ```
-javac -d bin -sourcepath ./ $(find ./ -name "*.java")
-java -cp bin ArenaTracker
+.\gradlew.bat :cli:run
+```
+
+gui
+```
+.\gradlew.bat :gui:run
 ```

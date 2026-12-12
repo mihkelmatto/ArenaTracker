@@ -3,8 +3,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import utils.ArenaException;
 import utils.Filereader;
-import utils.exceptions.ArenaException;
 
 public class ChampionData{
     private List<Champion> champions;

@@ -4,17 +4,18 @@ import java.util.Scanner;
 
 import models.Champion;
 import models.ChampionData;
+import utils.ArenaException;
 import utils.Filereader;
-import utils.exceptions.ArenaException;
 
-public class ArenaTracker{
+public class ArenaTrackerCLI{
     private ChampionData data;
 
-    public ArenaTracker(){
+    public ArenaTrackerCLI(){
         this.data = new ChampionData();        
     }
+
     public static void main(String[] args) {
-        ArenaTracker tracker = new ArenaTracker();
+        ArenaTrackerCLI tracker = new ArenaTrackerCLI();
         tracker.run();
     }
 

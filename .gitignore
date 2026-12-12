@@ -1,6 +1,13 @@
-.vscode/
+# VSCode
+.vscode/*
+!.vscode/extensions.json
 ArenaTracker.code-workspace
-
 bin/
+
+# data
 data/*
 !data/dataTemplate.csv
+
+# Gradle
+.gradle/
+build/

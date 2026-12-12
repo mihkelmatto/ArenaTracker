@@ -9,66 +9,66 @@ anivia;anivia;0
 annie;annie;0
 aphelios;aphelios;0
 ashe;ashe;0
-aurelion sol;aurelion sol;0
+aurelion sol;asol;0
 aurora;aurora;0
 azir;azir;0
 bard;bard;0
-bel'veth;bel'veth;0
-blitzcrank;blitzcrank;0
+bel'veth;belveth;0
+blitzcrank;blitz;0
 brand;brand;0
 braum;braum;0
 briar;briar;0
 caitlyn;caitlyn;0
 camille;camille;0
 cassiopeia;cassiopeia;0
-cho'gath;cho'gath;0
+cho'gath;cho;0
 corki;corki;0
 darius;darius;0
 diana;diana;0
-dr. mundo;dr. mundo;0
+dr. mundo;mundo;0
 draven;draven;0
 ekko;ekko;0
 elise;elise;0
 evelynn;evelynn;0
 ezreal;ezreal;0
-fiddlesticks;fiddlesticks;0
+fiddlesticks;fiddle;0
 fiora;fiora;0
 fizz;fizz;0
 galio;galio;0
-gangplank;gangplank;0
+gangplank;gp;0
 garen;garen;0
 gnar;gnar;0
 gragas;gragas;0
 graves;graves;0
 gwen;gwen;0
-hecarim;hecarim;0
-heimerdinger;heimerdinger;0
+hecarim;heca;0
+heimerdinger;heimer;0
 hwei;hwei;0
 illaoi;illaoi;0
 irelia;irelia;0
 ivern;ivern;0
 janna;janna;0
-jarvan iv;jarvan iv;0
+jarvan iv;jarvan;0
 jax;jax;0
 jayce;jayce;0
 jhin;jhin;0
 jinx;jinx;0
-k'sante;k'sante;0
-kai'sa;kai'sa;0
+k'sante;ksante;0
+kai'sa;kaisa;0
 kalista;kalista;0
 karma;karma;0
 karthus;karthus;0
 kassadin;kassadin;0
-katarina;katarina;0
+katarina;kata;0
 kayle;kayle;0
 kayn;kayn;0
 kennen;kennen;0
-kha'zix;kha'zix;0
+kha'zix;khazix;0
 kindred;kindred;0
 kled;kled;0
-kog'maw;kog'maw;0
+kog'maw;kogmaw;0
 leblanc;leblanc;0
-lee sin;lee sin;0
+lee sin;lee;0
 leona;leona;0
 lillia;lillia;0
 lissandra;lissandra;0
@@ -79,11 +79,11 @@ lux;lux;0
 malphite;malphite;0
 malzahar;malzahar;0
 maokai;maokai;0
-master yi;master yi;0
+master yi;yi;0
 mel;mel;0
 milio;milio;0
-miss fortune;miss fortune;0
-mordekaiser;mordekaiser;0
+miss fortune;mf;0
+mordekaiser;morde;0
 morgana;morgana;0
 naafiri;naafiri;0
 nami;nami;0
@@ -93,7 +93,7 @@ neeko;neeko;0
 nidalee;nidalee;0
 nilah;nilah;0
 nocturne;nocturne;0
-nunu & willump;nunu & willump;0
+nunu & willump;nunu;0
 olaf;olaf;0
 orianna;orianna;0
 ornn;ornn;0
@@ -104,9 +104,9 @@ qiyana;qiyana;0
 quinn;quinn;0
 rakan;rakan;0
 rammus;rammus;0
-rek'sai;rek'sai;0
+rek'sai;reksai;0
 rell;rell;0
-renata glasc;renata glasc;0
+renata glasc;renata;0
 renekton;renekton;0
 rengar;rengar;0
 riven;riven;0
@@ -130,7 +130,7 @@ soraka;soraka;0
 swain;swain;0
 sylas;sylas;0
 syndra;syndra;0
-tahm kench;tahm kench;0
+tahm kench;tahm;0
 taliyah;taliyah;0
 talon;talon;0
 taric;taric;0
@@ -139,14 +139,14 @@ thresh;thresh;0
 tristana;tristana;0
 trundle;trundle;0
 tryndamere;tryndamere;0
-twisted fate;twisted fate;0
+twisted fate;tf;0
 twitch;twitch;0
 udyr;udyr;0
 urgot;urgot;0
 varus;varus;0
 vayne;vayne;0
 veigar;veigar;0
-vel'koz;vel'koz;0
+vel'koz;velkoz;0
 vex;vex;0
 vi;vi;0
 viego;viego;0
@@ -157,7 +157,7 @@ warwick;warwick;0
 wukong;wukong;0
 xayah;xayah;0
 xerath;xerath;0
-xin zhao;xin zhao;0
+xin zhao;xin;0
 yasuo;yasuo;0
 yone;yone;0
 yorick;yorick;0

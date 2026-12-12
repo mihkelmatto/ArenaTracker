@@ -1,6 +1,7 @@
 package utils;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -18,6 +19,7 @@ public class Filereader {
         ArrayList<Champion> data = new ArrayList<>();
 
         File path = (dataPath.isFile() ? dataPath : dataTemplate);
+        System.out.printf("Reading file: %s\n", path.getAbsolutePath());
 
         try(Scanner scanner = new Scanner(path)){
             int i = 0;
@@ -39,10 +41,8 @@ public class Filereader {
             System.out.println("Data read successfully");
             return data;
         }
-        catch(Exception e){
-            e.printStackTrace();
-            System.exit(1);
-            
+        catch(FileNotFoundException e){
+            System.out.println("File could not be read: " + path.getAbsolutePath());         
             return null;
         }
     }

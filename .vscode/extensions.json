@@ -1,0 +1,18 @@
+{
+  "recommendations": [
+    // java
+    "redhat.java",
+    "vscjava.vscode-java-dependency",
+    "vscjava.vscode-java-debug",
+
+    // gradle
+    "vscjava.vscode-gradle",
+
+    // javafx
+    "sosuisha.javafx-property-support",
+    "sosuisha.javafx-controller-support",
+    "sosuisha.fxml-language-mode",
+    "sosuisha.css-helper-for-javafx"
+  ],
+  "unwantedRecommendations": []
+}
