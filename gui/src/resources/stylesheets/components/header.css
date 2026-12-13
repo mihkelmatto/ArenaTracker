@@ -1,0 +1,48 @@
+Header{
+    -height: 64;
+
+    -fx-pref-height: -height;
+
+    -fx-border-width: 0 0 1 0;
+    -fx-border-color: -border;
+}
+
+.login{
+    -fx-pref-height: 40;
+    -fx-padding: 0 16 0 8;
+    -fx-graphic-text-gap: 10;
+
+    -fx-background-color: #ffffff09;
+    -fx-border-color: #ffffff17;
+    -fx-border-radius: 999px;
+    -fx-background-radius: 999px;
+    -fx-border-width: 1;
+
+    -fx-text-fill: #d6d5cf;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+.login:hover{
+    -fx-border-color: #c6a75a66;
+    -fx-background-color: #ffffff0f;
+}
+
+.circle{
+    -fx-pref-height: 24px;
+    -fx-pref-width: 24px;
+
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-background-color: -gold;
+}
+
+.circle SVGLogo{
+    -fx-scale-x: 0.542;
+    -fx-scale-y: 0.542;
+}
+
+.circle SVGLogo > SVGPath {
+    -fx-fill: transparent;
+    -fx-stroke: #111217;
+}

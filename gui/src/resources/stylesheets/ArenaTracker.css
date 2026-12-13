@@ -1,0 +1,46 @@
+.root{
+    -background: #090b10;
+    -panel: #0d1016;
+    -panel-raised: #11141b;
+    -text: #f2f1eb;
+    -muted: #7f828b;
+    -muted-dark: #5f626a;
+    -gold: #c6a75a;
+    -gold-light: #d7ba70;
+    -border: #ffffff13;
+    -radius: 7px;
+
+    -fx-background-color: -background;
+}
+
+*{
+    -fx-font-family: "Manrope", sans-serif;
+    -fx-text-fill: -text;
+}
+
+Button{
+    -fx-cursor: hand;
+}
+
+SVGLogo {
+  -fx-pref-width: 18px;
+  -fx-pref-height: 18px;
+  -fx-fill: none;
+  -fx-stroke: currentColor;
+  -fx-stroke-width: 1.8;
+  -fx-stroke-linecap: round;
+  -fx-stroke-linejoin: round;
+}
+
+.hyperlink{
+    -fx-border-width: 0;
+}
+
+.hyperlink:focused{
+    -fx-border-color: -background;
+}
+
+:where(Label, Button):focus-visible{
+    -fx-border-width: 1;
+    -fx-border-color: -gold;
+}

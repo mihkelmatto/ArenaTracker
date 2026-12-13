@@ -1,0 +1,19 @@
+.brand-title{
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.brand-subtitle{
+    -fx-font-size: 9px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #767981;
+}
+
+.logo{
+    -fx-border-color: rgba(198, 167, 90, 0.8);
+    -fx-border-width: 1;
+}
+
+.logo > Rectangle {
+    -fx-fill: #c6a75a;
+}

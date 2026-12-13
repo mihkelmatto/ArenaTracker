@@ -5,7 +5,7 @@ plugins {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(25))
+        languageVersion.set(JavaLanguageVersion.of(26))
     }
 }
 
@@ -14,7 +14,7 @@ dependencies {
 }
 
 javafx {
-    version = "21.0.11"
+    version = "26.0.2"
     modules("javafx.controls", "javafx.fxml")
 }
 
