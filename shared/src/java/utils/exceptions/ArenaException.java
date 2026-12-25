@@ -1,4 +1,5 @@
-package utils;
+package utils.exceptions;
+
 public class ArenaException extends Exception{
     private final String message;
 

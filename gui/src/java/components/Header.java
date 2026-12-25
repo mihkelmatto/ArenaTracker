@@ -8,46 +8,33 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 
 public class Header extends HBox{
-    private Button login;
 
     public Header(){
-        this.login = createLogin();
-        initLayout();
-        initListeners();
-    }
-
-    private void initLayout(){
         Brand brand = new Brand();
-        Region spacer = new Region();
 
+        Region spacer = new Region();
+        HBox.setHgrow(spacer, Priority.ALWAYS);
+        
+        Button login = createLogin();
 
         this.setSpacing(10);
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-        this.login.getStyleClass().add("login");
-
         this.setAlignment(Pos.CENTER_LEFT);
+        this.getChildren().addAll(brand, spacer, login);
 
-        this.getChildren().addAll(brand, spacer, this.login);
         this.getStylesheets().add(getClass().getResource("/stylesheets/components/header.css").toExternalForm());
     }
 
-    private void initListeners(){
-        this.login.setOnAction(e -> {
-            System.out.println("Login action");
-        });
-    }
-
     private Button createLogin(){
-        Button button = new Button("Sign in");
-        SVGLogo profIcon = new SVGLogo("M4.5 21a7.5 7.5 0 0 1 15 0 " + "M12 3a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9");
-        StackPane circle = new StackPane();
-
-        circle.getChildren().add(profIcon);
-        button.setGraphic(circle);
-
-        button.getStyleClass().add("login");
+        SVGLogo icon = new SVGLogo("M4.5 21a7.5 7.5 0 0 1 15 0 " + "M12 3a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9");
+        
+        StackPane circle = new StackPane(icon);
         circle.getStyleClass().add("circle");
         
+        Button button = new Button("Sign in");
+        button.setGraphic(circle);
+        button.getStyleClass().add("login");
+        button.setOnAction(e -> System.out.println("Login action"));
+
         return button;
     }
 }

@@ -2,16 +2,15 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
+import logic.ChampionService;
 import models.Champion;
-import models.ChampionData;
-import utils.ArenaException;
-import utils.Filereader;
+import utils.exceptions.ArenaException;
 
 public class ArenaTrackerCLI{
-    private ChampionData data;
+    private ChampionService championService;
 
     public ArenaTrackerCLI(){
-        this.data = new ChampionData();        
+        this.championService = new ChampionService();
     }
 
     public static void main(String[] args) {
@@ -32,7 +31,7 @@ public class ArenaTrackerCLI{
                     System.out.println("Enter a command");
                     continue;
                 }
-
+                
                 String[] input = line.split(" ");
 
                 for(int i = 0; i < input.length; i++){
@@ -40,31 +39,30 @@ public class ArenaTrackerCLI{
                 }
 
                 System.out.println();
-                processCmd(input);
+                try{
+                    processCmd(input);
+                }
+                catch(ArenaException e){
+                    System.out.println(e.getMessage());
+                }
             }
 
         }
         catch(Exception e){
-            Filereader.save(data);
             e.printStackTrace();
         }
     }
 
-    private void processCmd(String ... input){
+    private void processCmd(String ... input) throws ArenaException{
         switch (input[0]) {
             case "h" -> showHelp();
             case "q" -> quit();
 
             case "set" -> set(input);
             case "nick" -> nick(input);
-
             case "show" -> show(input);
-            case "showall" -> showAll(input);
-
-            case "add" -> add(input);
-            case "remove" -> remove(input);
             
-            default -> System.out.println("ProcessCommand: Invalid command");
+            default -> System.out.println("Invalid command");
         }
     }
 
@@ -80,124 +78,79 @@ public class ArenaTrackerCLI{
 
         nick {championname} {nick}      set a champion's nickname (one per champion, can be used as a name for any command)
         nick {championname} clear       clear a champion's nickname
-        nick {championname}             show a champion's nickname
         
-        show {championname} {c2} ...    show the champion's level (supports multiple name args)
-
-        showall                         show all champions
-        showall {lvl}                   show all champions with the selected level              
+        show {championname} {c2} ...    show champion info (supports multiple name args)
+        show all                        show all champions
+        show fame {lvl}                 show champions with the specified level (0-3)
  
-        add {championname}              adds a new champion with the given level
-        remove {championname}           removes a champion
         -----
         """);
     }
 
     private void quit(){
-        Filereader.save(data);
         System.exit(0);
     }
 
-    private void set(String ... input){
+    private void set(String ... input) throws ArenaException{
         try{
             if(input.length != 3) throw new ArenaException("Invalid command");
 
             String name = input[1];
             int lvl = Integer.valueOf(input[2]);
 
-            data.setLvl(name, lvl);
+            championService.setFame(name, lvl);
         }
         catch(NumberFormatException e){
-            System.out.println("Set: Level must be a number");
+            System.out.println("fame must be a number");
         }
-        catch(ArenaException e){
-            System.out.println("Set: " + e.getMessage());
-        }
+
     }
 
-    private void nick(String ... input){
-        try{
-            // show nickname
-            if(input.length == 2){
-                Champion champion = data.findChampion(input[1]);
-                if(champion == null) throw new ArenaException("Champion not found");
+    private void nick(String ... input) throws ArenaException{
+        if(input.length != 3){
+            throw new ArenaException("Invalid command");
+        }
 
-                System.out.printf("%s's nickname is %s\n", champion.getName(), champion.getNickname());
+        String name = input[1];
+
+        if(input[2].equals("clear")){
+            String actualName = this.championService.clearNickname(name);
+            System.out.printf("%s's nickname cleared", actualName);
+            return;
+        }
+
+        String nickname = input[2];
+
+        String actualName = this.championService.setNickname(name, nickname);
+        System.out.printf("%s's nickname set to %s\n", actualName, nickname);      
+    }
+
+    private void show(String ... input) throws ArenaException{
+        if(input.length < 2){
+            throw new ArenaException("Invalid command");
+        }
+
+        if(input[1].equals("all")){
+            print(this.championService.getChampions());
+            return;
+        }
+
+        if(input[1].equals("fame")){
+            if(input.length < 3){
+                throw new ArenaException("Invalid command");
+            }
+            try{
+                int lvl = Integer.valueOf(input[2]);
+                print(this.championService.findChampions(lvl));
                 return;
             }
-
-            if(input.length != 3) throw new ArenaException("Invalid command");
-            
-            String name = input[1];
-            String nick = input[2];
-
-            // clear nickname
-            if(nick.equals("clear")){
-                data.clearNickname(name);
-                return;
+            catch(NumberFormatException e){
+                throw new ArenaException("Fame must be a number");
             }
+        }
 
-            // set nickname
-            data.setNickname(name, nick);
-        }
-        catch(ArenaException e){
-            System.out.println("Nick: " + e.getMessage());
-        }
-    }
-
-    private void show(String ... input){
-        try{
-            if(input.length < 2) throw new ArenaException("Invalid command");
-            List<Champion> champions = data.findChampions(Arrays.copyOfRange(input, 1, input.length));
-            print(champions);
-        }
-        catch(ArenaException e){
-            System.out.println("Show: " + e.getMessage());
-        }
-    }
-
-    private void showAll(String ... input){
-        try{
-            if(input.length > 2) throw new ArenaException("Invalid command");
-            if(input.length == 1){
-                print(data.getChampions());
-                return;
-            }
-        
-            int lvl = Integer.valueOf(input[1]);
-
-            if(lvl < 0 || lvl > 3) throw new ArenaException("Level must be between 0-3");
-
-            print(data.findByLevel(lvl));
-        }
-        catch(ArenaException e){
-            System.out.println(e.getMessage());
-        }
-        catch(NumberFormatException e){
-            System.out.println("Invalid command");
-        }
-    }
-
-    private void add(String ... input){
-        try{
-            if(input.length != 2) throw new ArenaException("Invalid command");
-            String name = input[1];
-            data.addChampion(name);
-        }
-        catch(ArenaException e){
-            System.out.println("Add: " + e.getMessage());
-        }
-    }
-
-    private void remove(String ... input){
-        try{
-            if(input.length != 2) throw new ArenaException("Invalid command");
-            String name = input[1];
-            data.removeChampion(name);
-        }
-        catch(ArenaException e){
-            System.out.println("remove: " + e.getMessage());
-        }
+        List<Champion> champions = this.championService.findChampions(Arrays.copyOfRange(input, 1, input.length));
+        print(champions);
     }
 
     private void print(List<Champion> champions){
@@ -207,11 +160,11 @@ public class ArenaTrackerCLI{
         StringBuilder sb = new StringBuilder();
         
         sb.append("-----\n");
-        sb.append("Champion stats:\n");
+        sb.append("Champion stats:\n\n");
         
         for(Champion c : champions){
             sb.append(c.toString() + "\n");
-            levelcount[c.getLvl()]++;
+            levelcount[c.getFame()]++;
             total++;
         }
 

@@ -6,7 +6,7 @@ bin/
 
 # data
 data/*
-!data/dataTemplate.csv
+!data/championdataTemplate.json
 
 # Gradle
 .gradle/

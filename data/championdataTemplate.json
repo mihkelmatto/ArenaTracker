@@ -1,0 +1,693 @@
+[ {
+  "name" : "aatrox",
+  "nickname" : "aatrox",
+  "fame" : 0
+}, {
+  "name" : "ahri",
+  "nickname" : "ahri",
+  "fame" : 0
+}, {
+  "name" : "akali",
+  "nickname" : "akali",
+  "fame" : 0
+}, {
+  "name" : "akshan",
+  "nickname" : "akshan",
+  "fame" : 0
+}, {
+  "name" : "alistar",
+  "nickname" : "alistar",
+  "fame" : 0
+}, {
+  "name" : "ambessa",
+  "nickname" : "ambessa",
+  "fame" : 0
+}, {
+  "name" : "amumu",
+  "nickname" : "amumu",
+  "fame" : 0
+}, {
+  "name" : "anivia",
+  "nickname" : "anivia",
+  "fame" : 0
+}, {
+  "name" : "annie",
+  "nickname" : "annie",
+  "fame" : 0
+}, {
+  "name" : "aphelios",
+  "nickname" : "aphelios",
+  "fame" : 0
+}, {
+  "name" : "ashe",
+  "nickname" : "ashe",
+  "fame" : 0
+}, {
+  "name" : "aurelion sol",
+  "nickname" : "asol",
+  "fame" : 0
+}, {
+  "name" : "aurora",
+  "nickname" : "aurora",
+  "fame" : 0
+}, {
+  "name" : "azir",
+  "nickname" : "azir",
+  "fame" : 0
+}, {
+  "name" : "bard",
+  "nickname" : "bard",
+  "fame" : 0
+}, {
+  "name" : "bel'veth",
+  "nickname" : "belveth",
+  "fame" : 0
+}, {
+  "name" : "blitzcrank",
+  "nickname" : "blitz",
+  "fame" : 0
+}, {
+  "name" : "brand",
+  "nickname" : "brand",
+  "fame" : 0
+}, {
+  "name" : "braum",
+  "nickname" : "braum",
+  "fame" : 0
+}, {
+  "name" : "briar",
+  "nickname" : "briar",
+  "fame" : 0
+}, {
+  "name" : "caitlyn",
+  "nickname" : "caitlyn",
+  "fame" : 0
+}, {
+  "name" : "camille",
+  "nickname" : "camille",
+  "fame" : 0
+}, {
+  "name" : "cassiopeia",
+  "nickname" : "cassiopeia",
+  "fame" : 0
+}, {
+  "name" : "cho'gath",
+  "nickname" : "cho",
+  "fame" : 0
+}, {
+  "name" : "corki",
+  "nickname" : "corki",
+  "fame" : 0
+}, {
+  "name" : "darius",
+  "nickname" : "darius",
+  "fame" : 0
+}, {
+  "name" : "diana",
+  "nickname" : "diana",
+  "fame" : 0
+}, {
+  "name" : "dr. mundo",
+  "nickname" : "mundo",
+  "fame" : 0
+}, {
+  "name" : "draven",
+  "nickname" : "draven",
+  "fame" : 0
+}, {
+  "name" : "ekko",
+  "nickname" : "ekko",
+  "fame" : 0
+}, {
+  "name" : "elise",
+  "nickname" : "elise",
+  "fame" : 0
+}, {
+  "name" : "evelynn",
+  "nickname" : "evelynn",
+  "fame" : 0
+}, {
+  "name" : "ezreal",
+  "nickname" : "ezreal",
+  "fame" : 0
+}, {
+  "name" : "fiddlesticks",
+  "nickname" : "fiddle",
+  "fame" : 0
+}, {
+  "name" : "fiora",
+  "nickname" : "fiora",
+  "fame" : 0
+}, {
+  "name" : "fizz",
+  "nickname" : "fizz",
+  "fame" : 0
+}, {
+  "name" : "galio",
+  "nickname" : "galio",
+  "fame" : 0
+}, {
+  "name" : "gangplank",
+  "nickname" : "gp",
+  "fame" : 0
+}, {
+  "name" : "garen",
+  "nickname" : "garen",
+  "fame" : 0
+}, {
+  "name" : "gnar",
+  "nickname" : "gnar",
+  "fame" : 0
+}, {
+  "name" : "gragas",
+  "nickname" : "gragas",
+  "fame" : 0
+}, {
+  "name" : "graves",
+  "nickname" : "graves",
+  "fame" : 0
+}, {
+  "name" : "gwen",
+  "nickname" : "gwen",
+  "fame" : 0
+}, {
+  "name" : "hecarim",
+  "nickname" : "heca",
+  "fame" : 0
+}, {
+  "name" : "heimerdinger",
+  "nickname" : "heimer",
+  "fame" : 0
+}, {
+  "name" : "hwei",
+  "nickname" : "hwei",
+  "fame" : 0
+}, {
+  "name" : "illaoi",
+  "nickname" : "illaoi",
+  "fame" : 0
+}, {
+  "name" : "irelia",
+  "nickname" : "irelia",
+  "fame" : 0
+}, {
+  "name" : "ivern",
+  "nickname" : "ivern",
+  "fame" : 0
+}, {
+  "name" : "janna",
+  "nickname" : "janna",
+  "fame" : 0
+}, {
+  "name" : "jarvan iv",
+  "nickname" : "jarvan",
+  "fame" : 0
+}, {
+  "name" : "jax",
+  "nickname" : "jax",
+  "fame" : 0
+}, {
+  "name" : "jayce",
+  "nickname" : "jayce",
+  "fame" : 0
+}, {
+  "name" : "jhin",
+  "nickname" : "jhin",
+  "fame" : 0
+}, {
+  "name" : "jinx",
+  "nickname" : "jinx",
+  "fame" : 0
+}, {
+  "name" : "k'sante",
+  "nickname" : "ksante",
+  "fame" : 0
+}, {
+  "name" : "kai'sa",
+  "nickname" : "kaisa",
+  "fame" : 0
+}, {
+  "name" : "kalista",
+  "nickname" : "kalista",
+  "fame" : 0
+}, {
+  "name" : "karma",
+  "nickname" : "karma",
+  "fame" : 0
+}, {
+  "name" : "karthus",
+  "nickname" : "karthus",
+  "fame" : 0
+}, {
+  "name" : "kassadin",
+  "nickname" : "kassadin",
+  "fame" : 0
+}, {
+  "name" : "katarina",
+  "nickname" : "kata",
+  "fame" : 0
+}, {
+  "name" : "kayle",
+  "nickname" : "kayle",
+  "fame" : 0
+}, {
+  "name" : "kayn",
+  "nickname" : "kayn",
+  "fame" : 0
+}, {
+  "name" : "kennen",
+  "nickname" : "kennen",
+  "fame" : 0
+}, {
+  "name" : "kha'zix",
+  "nickname" : "khazix",
+  "fame" : 0
+}, {
+  "name" : "kindred",
+  "nickname" : "kindred",
+  "fame" : 0
+}, {
+  "name" : "kled",
+  "nickname" : "kled",
+  "fame" : 0
+}, {
+  "name" : "kog'maw",
+  "nickname" : "kogmaw",
+  "fame" : 0
+}, {
+  "name" : "leblanc",
+  "nickname" : "leblanc",
+  "fame" : 0
+}, {
+  "name" : "lee sin",
+  "nickname" : "lee",
+  "fame" : 0
+}, {
+  "name" : "leona",
+  "nickname" : "leona",
+  "fame" : 0
+}, {
+  "name" : "lillia",
+  "nickname" : "lillia",
+  "fame" : 0
+}, {
+  "name" : "lissandra",
+  "nickname" : "lissandra",
+  "fame" : 0
+}, {
+  "name" : "locke",
+  "nickname" : "locke",
+  "fame" : 0
+}, {
+  "name" : "lucian",
+  "nickname" : "lucian",
+  "fame" : 0
+}, {
+  "name" : "lulu",
+  "nickname" : "lulu",
+  "fame" : 0
+}, {
+  "name" : "lux",
+  "nickname" : "lux",
+  "fame" : 0
+}, {
+  "name" : "malphite",
+  "nickname" : "malphite",
+  "fame" : 0
+}, {
+  "name" : "malzahar",
+  "nickname" : "malzahar",
+  "fame" : 0
+}, {
+  "name" : "maokai",
+  "nickname" : "maokai",
+  "fame" : 0
+}, {
+  "name" : "master yi",
+  "nickname" : "yi",
+  "fame" : 0
+}, {
+  "name" : "mel",
+  "nickname" : "mel",
+  "fame" : 0
+}, {
+  "name" : "milio",
+  "nickname" : "milio",
+  "fame" : 0
+}, {
+  "name" : "miss fortune",
+  "nickname" : "mf",
+  "fame" : 0
+}, {
+  "name" : "mordekaiser",
+  "nickname" : "morde",
+  "fame" : 0
+}, {
+  "name" : "morgana",
+  "nickname" : "morgana",
+  "fame" : 0
+}, {
+  "name" : "naafiri",
+  "nickname" : "naafiri",
+  "fame" : 0
+}, {
+  "name" : "nami",
+  "nickname" : "nami",
+  "fame" : 0
+}, {
+  "name" : "nasus",
+  "nickname" : "nasus",
+  "fame" : 0
+}, {
+  "name" : "nautilus",
+  "nickname" : "nautilus",
+  "fame" : 0
+}, {
+  "name" : "neeko",
+  "nickname" : "neeko",
+  "fame" : 0
+}, {
+  "name" : "nidalee",
+  "nickname" : "nidalee",
+  "fame" : 0
+}, {
+  "name" : "nilah",
+  "nickname" : "nilah",
+  "fame" : 0
+}, {
+  "name" : "nocturne",
+  "nickname" : "nocturne",
+  "fame" : 0
+}, {
+  "name" : "nunu & willump",
+  "nickname" : "nunu",
+  "fame" : 0
+}, {
+  "name" : "olaf",
+  "nickname" : "olaf",
+  "fame" : 0
+}, {
+  "name" : "orianna",
+  "nickname" : "orianna",
+  "fame" : 0
+}, {
+  "name" : "ornn",
+  "nickname" : "ornn",
+  "fame" : 0
+}, {
+  "name" : "pantheon",
+  "nickname" : "pantheon",
+  "fame" : 0
+}, {
+  "name" : "poppy",
+  "nickname" : "poppy",
+  "fame" : 0
+}, {
+  "name" : "pyke",
+  "nickname" : "pyke",
+  "fame" : 0
+}, {
+  "name" : "qiyana",
+  "nickname" : "qiyana",
+  "fame" : 0
+}, {
+  "name" : "quinn",
+  "nickname" : "quinn",
+  "fame" : 0
+}, {
+  "name" : "rakan",
+  "nickname" : "rakan",
+  "fame" : 0
+}, {
+  "name" : "rammus",
+  "nickname" : "rammus",
+  "fame" : 0
+}, {
+  "name" : "rek'sai",
+  "nickname" : "reksai",
+  "fame" : 0
+}, {
+  "name" : "rell",
+  "nickname" : "rell",
+  "fame" : 0
+}, {
+  "name" : "renata glasc",
+  "nickname" : "renata",
+  "fame" : 0
+}, {
+  "name" : "renekton",
+  "nickname" : "renekton",
+  "fame" : 0
+}, {
+  "name" : "rengar",
+  "nickname" : "rengar",
+  "fame" : 0
+}, {
+  "name" : "riven",
+  "nickname" : "riven",
+  "fame" : 0
+}, {
+  "name" : "rumble",
+  "nickname" : "rumble",
+  "fame" : 0
+}, {
+  "name" : "ryze",
+  "nickname" : "ryze",
+  "fame" : 0
+}, {
+  "name" : "samira",
+  "nickname" : "samira",
+  "fame" : 0
+}, {
+  "name" : "sejuani",
+  "nickname" : "sejuani",
+  "fame" : 0
+}, {
+  "name" : "senna",
+  "nickname" : "senna",
+  "fame" : 0
+}, {
+  "name" : "seraphine",
+  "nickname" : "seraphine",
+  "fame" : 0
+}, {
+  "name" : "sett",
+  "nickname" : "sett",
+  "fame" : 0
+}, {
+  "name" : "shaco",
+  "nickname" : "shaco",
+  "fame" : 0
+}, {
+  "name" : "shen",
+  "nickname" : "shen",
+  "fame" : 0
+}, {
+  "name" : "shyvana",
+  "nickname" : "shyvana",
+  "fame" : 0
+}, {
+  "name" : "singed",
+  "nickname" : "singed",
+  "fame" : 0
+}, {
+  "name" : "sion",
+  "nickname" : "sion",
+  "fame" : 0
+}, {
+  "name" : "sivir",
+  "nickname" : "sivir",
+  "fame" : 0
+}, {
+  "name" : "skarner",
+  "nickname" : "skarner",
+  "fame" : 0
+}, {
+  "name" : "smolder",
+  "nickname" : "smolder",
+  "fame" : 0
+}, {
+  "name" : "sona",
+  "nickname" : "sona",
+  "fame" : 0
+}, {
+  "name" : "soraka",
+  "nickname" : "soraka",
+  "fame" : 0
+}, {
+  "name" : "swain",
+  "nickname" : "swain",
+  "fame" : 0
+}, {
+  "name" : "sylas",
+  "nickname" : "sylas",
+  "fame" : 0
+}, {
+  "name" : "syndra",
+  "nickname" : "syndra",
+  "fame" : 0
+}, {
+  "name" : "tahm kench",
+  "nickname" : "tahm",
+  "fame" : 0
+}, {
+  "name" : "taliyah",
+  "nickname" : "taliyah",
+  "fame" : 0
+}, {
+  "name" : "talon",
+  "nickname" : "talon",
+  "fame" : 0
+}, {
+  "name" : "taric",
+  "nickname" : "taric",
+  "fame" : 0
+}, {
+  "name" : "teemo",
+  "nickname" : "teemo",
+  "fame" : 0
+}, {
+  "name" : "thresh",
+  "nickname" : "thresh",
+  "fame" : 0
+}, {
+  "name" : "tristana",
+  "nickname" : "tristana",
+  "fame" : 0
+}, {
+  "name" : "trundle",
+  "nickname" : "trundle",
+  "fame" : 0
+}, {
+  "name" : "tryndamere",
+  "nickname" : "tryndamere",
+  "fame" : 0
+}, {
+  "name" : "twisted fate",
+  "nickname" : "tf",
+  "fame" : 0
+}, {
+  "name" : "twitch",
+  "nickname" : "twitch",
+  "fame" : 0
+}, {
+  "name" : "udyr",
+  "nickname" : "udyr",
+  "fame" : 0
+}, {
+  "name" : "urgot",
+  "nickname" : "urgot",
+  "fame" : 0
+}, {
+  "name" : "varus",
+  "nickname" : "varus",
+  "fame" : 0
+}, {
+  "name" : "vayne",
+  "nickname" : "vayne",
+  "fame" : 0
+}, {
+  "name" : "veigar",
+  "nickname" : "veigar",
+  "fame" : 0
+}, {
+  "name" : "vel'koz",
+  "nickname" : "velkoz",
+  "fame" : 0
+}, {
+  "name" : "vex",
+  "nickname" : "vex",
+  "fame" : 0
+}, {
+  "name" : "vi",
+  "nickname" : "vi",
+  "fame" : 0
+}, {
+  "name" : "viego",
+  "nickname" : "viego",
+  "fame" : 0
+}, {
+  "name" : "viktor",
+  "nickname" : "viktor",
+  "fame" : 0
+}, {
+  "name" : "vladimir",
+  "nickname" : "vladimir",
+  "fame" : 0
+}, {
+  "name" : "volibear",
+  "nickname" : "volibear",
+  "fame" : 0
+}, {
+  "name" : "warwick",
+  "nickname" : "warwick",
+  "fame" : 0
+}, {
+  "name" : "wukong",
+  "nickname" : "wukong",
+  "fame" : 0
+}, {
+  "name" : "xayah",
+  "nickname" : "xayah",
+  "fame" : 0
+}, {
+  "name" : "xerath",
+  "nickname" : "xerath",
+  "fame" : 0
+}, {
+  "name" : "xin zhao",
+  "nickname" : "xin",
+  "fame" : 0
+}, {
+  "name" : "yasuo",
+  "nickname" : "yasuo",
+  "fame" : 0
+}, {
+  "name" : "yone",
+  "nickname" : "yone",
+  "fame" : 0
+}, {
+  "name" : "yorick",
+  "nickname" : "yorick",
+  "fame" : 0
+}, {
+  "name" : "yunara",
+  "nickname" : "yunara",
+  "fame" : 0
+}, {
+  "name" : "yuumi",
+  "nickname" : "yuumi",
+  "fame" : 0
+}, {
+  "name" : "zaahen",
+  "nickname" : "zaahen",
+  "fame" : 0
+}, {
+  "name" : "zac",
+  "nickname" : "zac",
+  "fame" : 0
+}, {
+  "name" : "zed",
+  "nickname" : "zed",
+  "fame" : 0
+}, {
+  "name" : "zeri",
+  "nickname" : "zeri",
+  "fame" : 0
+}, {
+  "name" : "ziggs",
+  "nickname" : "ziggs",
+  "fame" : 0
+}, {
+  "name" : "zilean",
+  "nickname" : "zilean",
+  "fame" : 0
+}, {
+  "name" : "zoe",
+  "nickname" : "zoe",
+  "fame" : 0
+}, {
+  "name" : "zyra",
+  "nickname" : "zyra",
+  "fame" : 0
+} ]
