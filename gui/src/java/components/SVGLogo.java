@@ -10,6 +10,7 @@ public class SVGLogo extends StackPane{
         this.path = new SVGPath();
         this.path.setContent(svgPath);
         this.getChildren().add(this.path);
+        this.prefWidthProperty().bind(this.heightProperty());
     }
 
     public void setSVG(String path){

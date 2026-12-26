@@ -24,13 +24,12 @@ public class ArenaTracker extends Application{
         Image icon = new Image("/images/windowicon.png");
         stage.getIcons().add(icon);
         stage.setTitle("ArenaTracker");
-
+        
         stage.setWidth(1000);
         stage.setHeight(750);
 
         stage.setOnCloseRequest(event -> {
             //
-
             Platform.exit();
             System.exit(0);
         });

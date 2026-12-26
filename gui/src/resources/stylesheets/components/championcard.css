@@ -1,19 +1,40 @@
 ChampionCard{
     -fx-pref-height: 72;
+    -fx-padding: 14 20;
 }
 
 .icon{
-
+    -fx-fit-width: 50;
 }
 
 .name{
-
+    -fx-font-size: 14;
+    -fx-font-weight: 600;
 }
 
 .fame{
+    -fx-text-fill: -gold;
+}
 
+.fame-progress{
+    -fx-pref-height: 4;
+    -fx-pref-width: 100;
+    -fx-padding: 0;
+    -fx-border-radius: 99;
+    -fx-background-radius: 99;
+}
+
+.fame-progress .track{
+    -fx-background-insets: 0;
+    -fx-background-color: #ffffff12
+}
+
+.fame-progress .bar{
+    -fx-background-color: -gold;
+    -fx-background-insets: 0;
 }
 
 .games{
-
+    -fx-text-fill: #85878e;
+    -fx-pref-width: 20;
 }

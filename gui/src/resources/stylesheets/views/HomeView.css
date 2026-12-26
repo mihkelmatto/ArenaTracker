@@ -1,3 +1,110 @@
+
+/*
+    Toolbar
+*/
+.toolbar{
+    -controls: #ffffff06;
+    -controls-height: 35;
+
+    -fx-padding: 14 20;
+    -fx-background-color: -panel;
+    -fx-border-color: -border;
+    -fx-border-width: 1 1 0 1;
+    -fx-border-radius: 5 5 0 0;
+    -fx-background-radius: 5 5 0 0;
+}
+
+.toolbar .searchbox,
+.toolbar .sortbox,
+.toolbar .buttonsbox{
+    -fx-pref-height: -controls-height;
+    -fx-padding: 0 5 0 10;
+
+    -fx-border-color: -border;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.toolbar .sortbox,
+.toolbar .buttonsbox{
+    -fx-background-color: -controls;
+}
+
+.toolbar .searchbox{
+    -fx-background-color: #00000033;
+}
+
+.searchbox SVGLogo{
+    -fx-scale-x: 0.7;
+    -fx-scale-y: 0.7;
+}
+
+.searchbox SVGLogo > SVGPath {
+    -fx-fill: transparent;
+    -fx-stroke: white;
+}
+
+.toolbar Label{
+    -fx-text-fill: #deddd8f5;
+}
+
+.toolbar .text-field{
+    -fx-background-color: transparent;
+    -fx-pref-height: -controls-height;
+    -fx-pref-width: 250;
+    -fx-prompt-text-fill: #5f626a;
+}
+
+.sortbox .combo-box *{
+    -fx-text-fill: #deddd8f5;
+    -fx-font-weight: 600;
+    -fx-font-size: 12;
+}
+
+.sortbox .combo-box{
+    -fx-background-color: transparent;
+}
+.sortbox .combo-box:hover .arrow{
+    -fx-background-color: #ffffffcc;
+}
+
+.sortbox .combo-box-popup,
+.sortbox .combo-box-popup .list-cell{
+    -fx-background-color: -controls;
+}
+
+.sortbox .combo-box-popup .list-cell:hover{
+    -fx-text-fill: white;
+}
+
+.buttonsbox Button{
+    -fx-background-color: transparent;
+    -fx-font-weight: 600;
+    -fx-font-size: 12;
+    -fx-text-fill: #deddd8f5;
+}
+
+.buttonsbox Button:hover{
+    -fx-text-fill: white;
+}
+
+/*
+    Champions list
+*/
+
+.listheader{
+    -fx-background-color: -panel;
+    -fx-pref-height: 30;
+    -fx-padding: 0 20;
+    -fx-border-color: -border;
+    -fx-border-width: 1 1 0 1;
+}
+
+.listheader Label{
+    -fx-text-fill: #5f626a;
+}
+
 .list-view{
     -fx-background-color: -panel;
     -fx-border-color: -border;
