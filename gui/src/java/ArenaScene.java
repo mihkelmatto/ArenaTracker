@@ -14,27 +14,23 @@ public class ArenaScene extends Scene{
 
     public ArenaScene(){
         super(new BorderPane());
+
         this.shell = new BorderPane();
-        this.header = new Header();
-        this.router = new Router(this.shell);
+        this.shell.setPadding(new Insets(0, 20, 0, 20));
+        this.shell.setMinWidth(0);
+        this.shell.setMaxWidth(1404);
+        this.shell.getStyleClass().add("shell");
         
-        initLayout();
+        this.router = new Router(this.shell);
+        this.router.setView(Routes.HOME);
 
-        this.getStylesheets().add(getClass().getResource("/stylesheets/ArenaTracker.css").toExternalForm());
-    }
-
-    private void initLayout(){
-        getPreferences().setColorScheme(ColorScheme.DARK);
         BorderPane root = (BorderPane) this.getRoot();
         root.setCenter(this.shell);
         
-        shell.setPadding(new Insets(0, 20, 0, 20));
-        shell.setMinWidth(0);
-        shell.setMaxWidth(1404);
+        this.header = new Header();
+        this.shell.setTop(this.header);
 
-        shell.getStyleClass().add("shell");
-
-        shell.setTop(this.header);
-        router.setView(Routes.HOME);
+        getPreferences().setColorScheme(ColorScheme.DARK);
+        this.getStylesheets().add(getClass().getResource("/stylesheets/ArenaTracker.css").toExternalForm());
     }
 }
