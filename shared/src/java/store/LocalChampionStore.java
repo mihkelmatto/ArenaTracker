@@ -4,17 +4,47 @@ import java.util.ArrayList;
 import java.util.List;
 
 import models.Champion;
+import models.Properties;
 import tools.jackson.core.type.TypeReference;
+import utils.apirequests.APIClient;
 import utils.exceptions.ChampionNotFoundException;
-import utils.JsonFileStorage;
+import utils.files.FileStorage;
+import utils.files.JsonFileStorage;
 
 public class LocalChampionStore implements ChampionStore{
-    private final List<Champion> champions;
     private final JsonFileStorage fileStorage;
+    private final APIClient apiclient;
+
+    private Properties properties;
+    private List<Champion> champions;
 
     public LocalChampionStore(){
         this.fileStorage = new JsonFileStorage();
+        this.apiclient = new APIClient();
+
+        String gameLatestVersion = apiclient.getGameLatestVersion();
+
+        this.properties = this.fileStorage.load("properties", Properties.class); 
+        if(properties == null){
+            System.out.println("Properties not found. Creating new file.");
+            this.properties = new Properties(gameLatestVersion);
+            save();
+        }
+        if(!gameLatestVersion.equals(this.properties.getGameVersion())){
+            System.out.printf("GAME VERSION OUTDATED: (current: %s, latest: %s)\n", this.properties.getGameVersion(), gameLatestVersion);
+            // TODO: handle versions
+        }
+
+        
         this.champions = this.fileStorage.load("championdata", new TypeReference<List<Champion>>(){});
+        if(this.champions == null){
+            System.out.println("Championdata not found. Creating new file.");
+            
+            this.champions = apiclient.getChampions(this.properties.getGameVersion());
+            save();
+        }
+
+        FileStorage.downloadImages(this.champions, apiclient, this.properties.getGameVersion());
     }
 
     @Override
@@ -100,5 +130,6 @@ public class LocalChampionStore implements ChampionStore{
 
     protected void save(){
         this.fileStorage.save("championdata", this.champions);
+        this.fileStorage.save("properties", this.properties);
     }
 }

@@ -1,7 +1,9 @@
 package components;
 
-import javafx.beans.property.IntegerProperty;
-import javafx.beans.property.SimpleIntegerProperty;
+import java.io.File;
+
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
@@ -13,24 +15,25 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import models.Champion;
 
-// TODO: add icon, games to Champion class
-
 public class ChampionCard extends HBox{
-    private Champion champion;
-    private IntegerProperty fame;
+    private ObjectProperty<Champion> championProperty;
 
     private ImageView icon;
     private Label name;
+    private Label fameLabel;
+    private ProgressBar fameProgress;
     private Label games;
-
+    
     public ChampionCard(){
         this.setSpacing(10);
         this.setAlignment(Pos.CENTER_LEFT);
 
-        this.champion = new Champion("Loading", 0);
-        this.fame = new SimpleIntegerProperty(0);
+        this.championProperty = new SimpleObjectProperty<>(new Champion("Loading", 0));
+        this.championProperty.addListener(e -> {
+            update();
+        });
 
-        this.icon = new ImageView(new Image(getClass().getResourceAsStream("/images/champion-icon.png")));
+        this.icon = new ImageView();
         this.icon.setPreserveRatio(true);
         this.icon.getStyleClass().add("icon");
 
@@ -40,13 +43,11 @@ public class ChampionCard extends HBox{
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        Label fameLabel = new Label();
-        fameLabel.textProperty().bind(this.fame.asString());
-        fameLabel.getStyleClass().add("fame");
+        this.fameLabel = new Label();
+        this.fameLabel.getStyleClass().add("fame");
 
-        ProgressBar fameProgress = new ProgressBar();
-        fameProgress.progressProperty().bind(this.fame.divide(3.0));
-        fameProgress.getStyleClass().add("fame-progress");
+        this.fameProgress = new ProgressBar();
+        this.fameProgress.getStyleClass().add("fame-progress");
         HBox.setMargin(fameProgress, new Insets(0, 30, 0, 5));
 
         this.games = new Label("1");
@@ -57,12 +58,22 @@ public class ChampionCard extends HBox{
     }
 
     public void setChampion(Champion champion){
-        this.champion = champion;
-        update();
+        this.championProperty.setValue(champion);
     }
-    
+
     private void update(){
-        this.name.setText(this.champion.getName());
-        this.fame.setValue(this.champion.getFame());
+        Champion champion = this.championProperty.getValue();
+
+        File img = new File("data/images/", this.championProperty.getValue().getImage());
+        String imageUrl = img.isFile()
+            ? img.toURI().toString()
+            : getClass().getResource("/images/windowicon.png").toExternalForm();
+
+        this.icon.setImage(new Image(imageUrl));
+        
+        this.name.setText(champion.getName());
+        this.fameLabel.setText(String.valueOf(champion.getFame()));
+        this.fameProgress.setProgress(champion.getFame() / 3.0);
+        this.games.setText(String.valueOf(champion.getGames()));
     }
 }

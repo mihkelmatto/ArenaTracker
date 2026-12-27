@@ -24,7 +24,7 @@ public class ChampionService {
 
     public ChampionService(ChampionStore championstore) {
         this.championstore = championstore;
-    }  
+    }
 
     public String setNickname(String name, String nickname) throws ArenaException{
         if(nickname.isBlank()){

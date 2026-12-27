@@ -3,6 +3,7 @@ package views;
 import components.ChampionCard;
 import components.SVGLogo;
 import javafx.collections.FXCollections;
+import javafx.collections.ListChangeListener;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -108,6 +109,12 @@ public class HomeView extends VBox{
                 
                 this.card.setChampion(champion);
                 setGraphic(card);
+            }
+        });
+
+        view.getItems().addListener((ListChangeListener<Champion>) change -> {
+            if(change.wasAdded()){
+                
             }
         });
 

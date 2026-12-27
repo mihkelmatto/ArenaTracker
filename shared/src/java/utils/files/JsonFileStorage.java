@@ -1,9 +1,6 @@
-package utils;
+package utils.files;
 
 import java.io.File;
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.nio.file.Files;
 
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
@@ -30,12 +27,12 @@ public class JsonFileStorage {
         File file = new File(this.DATA_DIR, filename + ".json");
 
         if(!file.exists()){
-            copyTemplate(filename);
+            return null;
         }
 
         var data = this.mapper.readValue(file, type);
 
-        System.out.printf("File loaded: %s", file.toString());
+        System.out.printf("File loaded: %s\n", file.toString());
         return data;
     }
 
@@ -43,23 +40,12 @@ public class JsonFileStorage {
         File file = new File(this.DATA_DIR, filename + ".json");
 
         if(!file.exists()){
-            copyTemplate(filename);
+            return null;
         }
 
         var data = this.mapper.readValue(file, type);
         
         System.out.printf("File loaded: %s", file.toString());
         return data;
-    }
-
-    private void copyTemplate(String filename){
-        File file = new File(this.DATA_DIR, filename + ".json");
-        File template = new File(this.DATA_DIR, filename + "Template.json");
-        try{
-            Files.copy(template.toPath(), file.toPath());
-        }
-        catch(IOException e){
-            throw new UncheckedIOException(e.getMessage(), e);
-        }
     }
 }
