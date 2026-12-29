@@ -6,6 +6,8 @@ bin/
 
 # data
 data/*
+!data/properties.json
+!data/key-uuid-mapping.json
 
 # Gradle
 .gradle/

@@ -1,7 +1,8 @@
 package utils.apirequests;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 import models.Champion;
@@ -12,10 +13,6 @@ import tools.jackson.databind.node.ArrayNode;
 public class APIClient {
     private final APIRequests requests;
     private final ObjectMapper mapper;
-    public static void main(String[] args) {
-        APIClient client = new APIClient();
-        System.out.println(Arrays.toString(client.getChampionImage("16.24.1", "Akali.png")));
-    }
 
     public APIClient(){
         this.requests = new APIRequests();
@@ -26,6 +23,17 @@ public class APIClient {
         return mapper.readValue(value, JsonNode.class);
     }
 
+    public String getGameVersion(){
+        String response = this.requests.get(APIPaths.VERSIONS.value());
+
+        if(response == null){
+            return "";
+        }
+
+        JsonNode node = toJson(response);
+        return node.asArray().get(0).asString();
+    }
+    
     public List<Champion> getChampions(String gameVersion){
         String response = requests.get(
             String.format(APIPaths.CHAMPIONS.value(), gameVersion)
@@ -53,17 +61,6 @@ public class APIClient {
         return championsList;
     }
 
-    public String getGameLatestVersion(){
-        String response = this.requests.get(APIPaths.VERSIONS.value());
-
-        if(response == null){
-            return "";
-        }
-
-        ArrayNode node = toJson(response).asArray();
-        return node.get(0).asString();
-    }
-
     public byte[] getChampionImage(String gameVersion, String imageFull){
         byte[] response = this.requests.getImage(
             String.format(APIPaths.IMAGES.value(), gameVersion, imageFull)
@@ -74,5 +71,54 @@ public class APIClient {
         }
 
         return response;
+    }
+
+    public String getArenaSeasonUUID(String port, String auth){
+        String response = requests.getLcu(
+            String.format(APIPaths.LCU_CHERRYLOBBY_ACTIVESEASON.value(), port),
+            auth
+        );
+
+        if(response == null){
+            return "";
+        }
+
+        JsonNode node = toJson(response);
+        
+        return node.asArray()
+        .get(0)
+        .get("ChampionsCompletedTrack")
+        .get("Id")
+        .asString();
+    }
+
+    public int getFame(String championUUID, String port, String auth){
+        String championData = requests.getLcu(
+            String.format(
+                APIPaths.LCU_CAP_MISSIONS.value(),
+                port,
+                URLEncoder.encode(
+                    String.format("[\"%s\"]", championUUID),
+                    StandardCharsets.UTF_8)
+                ), 
+            auth
+        );
+
+        ArrayNode tiers = toJson(championData)
+            .get("series")
+            .asArray()
+            .get(0)
+            .get("missions")
+            .asArray();
+
+        int counter = 0;
+        for(JsonNode tier : tiers){
+            String status = tier.get("status").asString();
+            if(status.equals("COMPLETED")){
+                counter++;
+            }
+        }
+
+        return counter;
     }
 }

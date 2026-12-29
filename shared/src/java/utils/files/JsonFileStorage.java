@@ -13,8 +13,8 @@ public class JsonFileStorage {
         this.mapper = new ObjectMapper();
     }
 
-    public void save(String filename, Object value){
-        File file = new File(this.DATA_DIR, filename + ".json");
+    public void save(FilePaths filename, Object value){
+        File file = new File(this.DATA_DIR, filename.value());
         if(!DATA_DIR.exists()) DATA_DIR.mkdirs();
 
         this.mapper.writerWithDefaultPrettyPrinter()
@@ -23,8 +23,8 @@ public class JsonFileStorage {
         System.out.printf("File saved: %s\n", file.toString());
     }
 
-    public <T> T load(String filename, Class<T> type){
-        File file = new File(this.DATA_DIR, filename + ".json");
+    public <T> T load(FilePaths filename, Class<T> type){
+        File file = new File(this.DATA_DIR, filename.value());
 
         if(!file.exists()){
             return null;
@@ -36,8 +36,8 @@ public class JsonFileStorage {
         return data;
     }
 
-    public <T> T load(String filename, TypeReference<T> type){
-        File file = new File(this.DATA_DIR, filename + ".json");
+    public <T> T load(FilePaths filename, TypeReference<T> type){
+        File file = new File(this.DATA_DIR, filename.value());
 
         if(!file.exists()){
             return null;
@@ -45,7 +45,7 @@ public class JsonFileStorage {
 
         var data = this.mapper.readValue(file, type);
         
-        System.out.printf("File loaded: %s", file.toString());
+        System.out.printf("File loaded: %s\n", file.toString());
         return data;
     }
 }

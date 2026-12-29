@@ -13,6 +13,7 @@ import logic.ChampionService;
 import models.Champion;
 import store.LocalChampionStore;
 import utils.exceptions.ArenaException;
+import utils.files.FilePaths;
 
 
 public class TestChampionService {
@@ -26,7 +27,7 @@ public class TestChampionService {
         this.service = new ChampionService(
             new LocalChampionStore(){              
                 @Override
-                protected void save(){
+                protected void save(FilePaths file){
                     return;
                 }
             }
