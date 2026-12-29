@@ -26,6 +26,10 @@ public class ChampionService {
         this.championstore = championstore;
     }
 
+    public void refreshFame(){
+        this.championstore.refreshFame();
+    }
+
     public String setNickname(String name, String nickname) throws ArenaException{
         if(nickname.isBlank()){
             throw new ArenaException("Nickname can't be blank");
@@ -39,14 +43,6 @@ public class ChampionService {
 
     public String clearNickname(String name) throws ArenaException{
         return this.championstore.clearNickname(name);
-    }
-
-    public void setFame(String name, int fame) throws ArenaException{
-        if(fame < 0 || fame > 3){
-            throw new ArenaException("Fame must be between 0-3");
-        }
-
-        this.championstore.setFame(name, fame);
     }
 
     public Champion findChampion(String name) throws ArenaException{

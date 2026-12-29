@@ -75,6 +75,7 @@ public class LocalChampionStore implements ChampionStore{
             System.out.println("Championdata not found. Creating new file.");
             
             this.champions = apiclient.getChampions(this.properties.getGameVersion());
+            refreshFame();
             save(FilePaths.CHAMPIONS);
         }
         
@@ -84,10 +85,9 @@ public class LocalChampionStore implements ChampionStore{
             byte[] image = this.apiclient.getChampionImage(this.properties.getGameVersion(), c.getImage());
             this.fileStorage.saveImage(c.getImage(), image);
         }
-
-        refreshFame();
     }
 
+    @Override
     public void refreshFame(){
         for(Champion c : this.champions){
             int key = c.getKey();
@@ -100,6 +100,8 @@ public class LocalChampionStore implements ChampionStore{
 
             c.setFame(fame);
         }
+        
+        save(FilePaths.CHAMPIONS);
     }
 
     @Override
@@ -126,17 +128,6 @@ public class LocalChampionStore implements ChampionStore{
         save(FilePaths.CHAMPIONS);
 
         return target.getName();
-    }
-
-    @Override
-    public void setFame(String name, int fame) throws ChampionNotFoundException{
-        Champion target = findChampion(name);
-        if(target == null){
-            throw new ChampionNotFoundException();
-        }
-
-        target.setFame(fame);
-        save(FilePaths.CHAMPIONS);
     }
 
     @Override

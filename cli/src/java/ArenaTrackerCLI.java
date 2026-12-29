@@ -58,7 +58,7 @@ public class ArenaTrackerCLI{
             case "h" -> showHelp();
             case "q" -> quit();
 
-            case "set" -> set(input);
+            case "refresh" -> refreshFame();
             case "nick" -> nick(input);
             case "show" -> show(input);
             
@@ -74,7 +74,7 @@ public class ArenaTrackerCLI{
         h                               show this message
         q                               save and exit the program
         
-        set {championname} {lvl}        set a champion's level
+        refresh                         refresh fame data
 
         nick {championname} {nick}      set a champion's nickname (one per champion, can be used as a name for any command)
         nick {championname} clear       clear a champion's nickname
@@ -87,23 +87,12 @@ public class ArenaTrackerCLI{
         """);
     }
 
-    private void quit(){
-        System.exit(0);
+    private void refreshFame(){
+        this.championService.refreshFame();
     }
 
-    private void set(String ... input) throws ArenaException{
-        try{
-            if(input.length != 3) throw new ArenaException("Invalid command");
-
-            String name = input[1];
-            int lvl = Integer.valueOf(input[2]);
-
-            championService.setFame(name, lvl);
-        }
-        catch(NumberFormatException e){
-            System.out.println("fame must be a number");
-        }
-
+    private void quit(){
+        System.exit(0);
     }
 
     private void nick(String ... input) throws ArenaException{
@@ -115,7 +104,7 @@ public class ArenaTrackerCLI{
 
         if(input[2].equals("clear")){
             String actualName = this.championService.clearNickname(name);
-            System.out.printf("%s's nickname cleared", actualName);
+            System.out.printf("%s's nickname cleared\n", actualName);
             return;
         }
 

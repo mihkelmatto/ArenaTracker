@@ -11,11 +11,11 @@ import utils.exceptions.ChampionNotFoundException;
 */
 
 public interface ChampionStore {
+    public void refreshFame();
+
     public String setNickname(String name, String nickname) throws ChampionNotFoundException;
 
     public String clearNickname(String name) throws ChampionNotFoundException;
-
-    public void setFame(String name, int fame) throws ChampionNotFoundException;
 
     public Champion findChampion(String name);
     
