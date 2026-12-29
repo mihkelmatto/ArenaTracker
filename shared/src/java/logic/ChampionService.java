@@ -30,6 +30,31 @@ public class ChampionService {
         this.championstore.refreshFame();
     }
 
+    public int getTotalFame(){
+        List<Champion> champions = this.championstore.getChampions();
+        int counter = 0;
+
+        for(Champion c : champions){
+            counter += c.getFame();
+        }
+
+        return counter;
+    }
+
+    public int getFame3Count(){
+        List<Champion> champions = this.championstore.getChampions();
+        int counter = 0;
+
+        for(Champion c : champions){
+            int fame = c.getFame();
+            if(fame == 3){
+                counter++;
+            }
+        }
+
+        return counter;
+    }
+
     public String setNickname(String name, String nickname) throws ArenaException{
         if(nickname.isBlank()){
             throw new ArenaException("Nickname can't be blank");

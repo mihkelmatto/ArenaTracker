@@ -89,6 +89,8 @@ public class LocalChampionStore implements ChampionStore{
 
     @Override
     public void refreshFame(){
+        System.out.println("Refreshing fame data");
+
         for(Champion c : this.champions){
             int key = c.getKey();
             String uuid = this.keyUuidMap.get(String.valueOf(key)).asString();
@@ -101,6 +103,7 @@ public class LocalChampionStore implements ChampionStore{
             c.setFame(fame);
         }
         
+        System.out.println("Fame data refreshed");
         save(FilePaths.CHAMPIONS);
     }
 
