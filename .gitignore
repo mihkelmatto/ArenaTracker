@@ -6,7 +6,8 @@ bin/
 
 # data
 data/*
-!data/championdataTemplate.json
+!data/properties.json
+!data/key-uuid-mapping.json
 
 # Gradle
 .gradle/

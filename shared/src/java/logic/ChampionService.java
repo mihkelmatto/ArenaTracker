@@ -24,7 +24,36 @@ public class ChampionService {
 
     public ChampionService(ChampionStore championstore) {
         this.championstore = championstore;
-    }  
+    }
+
+    public void refreshFame(){
+        this.championstore.refreshFame();
+    }
+
+    public int getTotalFame(){
+        List<Champion> champions = this.championstore.getChampions();
+        int counter = 0;
+
+        for(Champion c : champions){
+            counter += c.getFame();
+        }
+
+        return counter;
+    }
+
+    public int getFame3Count(){
+        List<Champion> champions = this.championstore.getChampions();
+        int counter = 0;
+
+        for(Champion c : champions){
+            int fame = c.getFame();
+            if(fame == 3){
+                counter++;
+            }
+        }
+
+        return counter;
+    }
 
     public String setNickname(String name, String nickname) throws ArenaException{
         if(nickname.isBlank()){
@@ -39,14 +68,6 @@ public class ChampionService {
 
     public String clearNickname(String name) throws ArenaException{
         return this.championstore.clearNickname(name);
-    }
-
-    public void setFame(String name, int fame) throws ArenaException{
-        if(fame < 0 || fame > 3){
-            throw new ArenaException("Fame must be between 0-3");
-        }
-
-        this.championstore.setFame(name, fame);
     }
 
     public Champion findChampion(String name) throws ArenaException{

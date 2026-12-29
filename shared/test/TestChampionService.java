@@ -13,6 +13,7 @@ import logic.ChampionService;
 import models.Champion;
 import store.LocalChampionStore;
 import utils.exceptions.ArenaException;
+import utils.files.FilePaths;
 
 
 public class TestChampionService {
@@ -26,7 +27,7 @@ public class TestChampionService {
         this.service = new ChampionService(
             new LocalChampionStore(){              
                 @Override
-                protected void save(){
+                protected void save(FilePaths file){
                     return;
                 }
             }
@@ -90,30 +91,6 @@ public class TestChampionService {
 
         this.service.clearNickname(originalNickname);
         assertEquals(this.champion1.getName(), originalNickname);
-    }
-
-    @Test
-    void setFame() throws ArenaException{
-        int newFame = 2;
-        assertNotEquals(champion1.getFame(), newFame);
-
-        this.service.setFame(this.champion1.getName(), newFame);
-        assertEquals(champion1.getFame(), newFame);
-    }
-
-    @Test
-    void setInvalidFame(){
-        String targetName = this.champion1.getName();
-        int initialValue = this.champion1.getFame();
-        int[] testValues = {-1, 4};
-        
-        for(int n : testValues){
-            assertThrows(ArenaException.class, () -> {
-                this.service.setFame(targetName, n);
-            });
-        }
-
-        assertEquals(initialValue, this.champion1.getFame());
     }
 
     @Test

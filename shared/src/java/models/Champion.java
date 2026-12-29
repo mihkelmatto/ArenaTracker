@@ -27,6 +27,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
     ### Fame
     rules:
     - Range: 0-3
+
 */
 
 @JsonAutoDetect(
@@ -35,6 +36,15 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 )
 
 public class Champion implements Comparable<Champion>{
+    @JsonProperty("id")
+    private String id;
+
+    @JsonProperty("key")
+    private int key;
+
+    @JsonProperty("image")
+    private String image;
+
     @JsonProperty("name")
     private String name;
 
@@ -44,19 +54,30 @@ public class Champion implements Comparable<Champion>{
     @JsonProperty("fame")
     private int fame;
 
+    @JsonProperty("games")
+    private int games;
+
     public Champion(String name, int fame){
-        this(name, name, fame);
+        this("", -1, "", name, name, fame, 0);
     }
 
     @JsonCreator
     public Champion(
+        @JsonProperty("id") String id,
+        @JsonProperty("key") int key,
+        @JsonProperty("image") String image,
         @JsonProperty("name") String name,
         @JsonProperty("nickname") String nickname,
-        @JsonProperty("fame") int fame
-    ){
+        @JsonProperty("fame") int fame,
+        @JsonProperty("games") int games
+    ){  
+        this.id = id;
+        this.key = key;
+        this.image = image;
         this.name = name;
         this.nickname = nickname;
         this.fame = fame;
+        this.games = games;
     }
 
     /*
@@ -98,7 +119,19 @@ public class Champion implements Comparable<Champion>{
     /*
         Getters
     */
-    
+
+    public String getId(){
+        return this.id;
+    }
+
+    public int getKey(){
+        return this.key;
+    }
+
+    public String getImage(){
+        return this.image;
+    }
+
     public String getName(){
         return this.name;
     }
@@ -109,5 +142,9 @@ public class Champion implements Comparable<Champion>{
 
     public int getFame(){
         return this.fame;
+    }
+
+    public int getGames(){
+        return this.games;
     }
 }
