@@ -29,6 +29,17 @@ public class BodyHeader extends FlowPane{
         this.getStyleClass().add("bodyheader");
         this.getStylesheets().add(getClass().getResource("/stylesheets/components/bodyheader.css").toExternalForm());
     }
+    public static VBox createStatBox(Label valueLabel, String description){
+        Label descLabel = new Label(description);
+        valueLabel.getStyleClass().add("stat");
+        descLabel.getStyleClass().add("desc");
+
+        VBox statBox = new VBox(5, valueLabel, descLabel);
+        statBox.setAlignment(Pos.CENTER_LEFT);
+        statBox.getStyleClass().add("statbox");
+
+        return statBox;
+    }
     
     private VBox createTextbox(String title, String desc1, String desc2){
         Label titleLabel = new Label(title);

@@ -1,5 +1,6 @@
 package logic;
 
+import java.util.Comparator;
 import java.util.List;
 
 import models.Champion;
@@ -93,5 +94,15 @@ public class ChampionService {
 
     public List<Champion> getChampions(){
         return this.championstore.getChampions();
+    }
+
+    public Comparator<Champion> getComparator(String by){
+        Comparator<Champion> comparator = switch(by.toLowerCase()){
+            case "name" -> Comparator.comparing(Champion::getName, String.CASE_INSENSITIVE_ORDER);
+            case "fame" -> Comparator.comparingInt(Champion::getFame).reversed();
+            case "games" -> Comparator.comparingInt(Champion::getGames).reversed();
+            default -> Comparator.comparing(Champion::getName, String.CASE_INSENSITIVE_ORDER);
+        };
+        return comparator;
     }
 }

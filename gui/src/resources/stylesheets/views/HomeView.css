@@ -89,6 +89,10 @@
     -fx-text-fill: white;
 }
 
+.buttonsbox .active{
+    -fx-text-fill: -gold;
+}
+
 /*
     Champions list
 */

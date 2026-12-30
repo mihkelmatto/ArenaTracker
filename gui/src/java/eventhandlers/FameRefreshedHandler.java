@@ -10,12 +10,13 @@ import logic.ChampionService;
 import models.Champion;
 
 public class FameRefreshedHandler implements EventHandler<ArenaEvent>{
-    private ChampionService service;
-    private ListView<Champion> championslist;
-    private Label lvl3;
-    private Label total;
+    private final ChampionService service;
+    private final ListView<Champion> championslist;
+    private final Label lvl3;
+    private final Label total;
+    private final Button refresh;
+    
     private boolean refreshing;
-    private Button refresh;
 
     public FameRefreshedHandler(
         ChampionService service,

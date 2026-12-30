@@ -2,129 +2,176 @@ package views;
 
 import components.ChampionCard;
 import eventhandlers.FameRefreshedHandler;
+import eventhandlers.ShowEventHandler;
 import events.ArenaEvent;
+import events.ShowEvent;
 import components.BodyHeader;
 import components.SVGLogo;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import logic.ChampionService;
 import models.Champion;
+import utils.exceptions.ArenaException;
 
 public class HomeView extends VBox{
-    private ChampionService service;
-    private Label fame3;
-    private Label totalFame;
-    private Button refresh;
+    private final ChampionService service;
+
+    private final ListView<Champion> championsList;
+    private final Label fame3;
+    private final Label totalFame;
+    private final Button refresh;
 
     public HomeView(){
         this.service = new ChampionService();
-        this.setPadding(new Insets(10, 0, 20, 0));
-
-        this.fame3 = new Label("0");
-        this.totalFame = new Label("0");
+        
+        this.championsList = createChampionsList();
+        this.fame3 = new Label(String.valueOf(service.getFame3Count()));
+        this.totalFame = new Label(String.valueOf(service.getTotalFame()));
         this.refresh = new Button("Refresh");
 
         refresh.setOnAction(e -> {
             this.fireEvent(new ArenaEvent(ArenaEvent.REFRESH_FAME));
         });
 
-        BodyHeader bHeader = createBodyHeader();
-
-        ListView<Champion> championsList = createChampionsList();
-        VBox.setVgrow(championsList, Priority.ALWAYS);
+        BodyHeader bodyHeader = new BodyHeader(
+            "A R E N A  R O S T E R",
+            "Your season journey",
+            "Track your arena pool, compare fame levels, and keep your strongest picks within reach.",
+            BodyHeader.createStatBox(fame3, "AT FAME 3"),
+            BodyHeader.createStatBox(totalFame, "TOTAL FAME"),
+            refresh
+        );
 
         this.addEventHandler(
             ArenaEvent.REFRESH_FAME, 
-            new FameRefreshedHandler(this.service, championsList, this.fame3, this.totalFame, this.refresh)
+            new FameRefreshedHandler(service, championsList, fame3, totalFame, refresh)
         );
 
-        this.getChildren().addAll(bHeader, createToolbar(), createListHeader(), championsList);
+        this.addEventHandler(
+            ShowEvent.SHOW, new ShowEventHandler(service, championsList)
+        );
+
+        this.getChildren().addAll(bodyHeader, createToolbar(), createListHeader(), championsList);
+        this.setPadding(new Insets(10, 0, 20, 0));
 
         this.getStyleClass().add("view");
         this.getStylesheets().add(getClass().getResource("/stylesheets/views/homeview.css").toExternalForm());
     }
 
-    private BodyHeader createBodyHeader(){
-        Label fame3Desc = new Label("AT FAME 3");
-        VBox fame3Box = new VBox(5, this.fame3, fame3Desc);
-        fame3Box.setAlignment(Pos.BOTTOM_CENTER);
-        fame3Box.setAlignment(Pos.CENTER_LEFT);
-
-        this.fame3.getStyleClass().add("stat");
-        fame3Desc.getStyleClass().add("desc");
-        fame3Box.getStyleClass().add("statbox");
-
-
-        Label totalDesc = new Label("TOTAL FAME");
-        VBox totalBox = new VBox(5, this.totalFame, totalDesc);
-        totalBox.setAlignment(Pos.BOTTOM_CENTER);
-        totalBox.setAlignment(Pos.CENTER_LEFT);
-
-        this.totalFame.getStyleClass().add("stat");
-        totalDesc.getStyleClass().add("desc");
-        totalBox.getStyleClass().add("statbox");
-
-        BodyHeader bodyHeader = new BodyHeader(
-            "A R E N A  R O S T E R",
-            "Your season journey",
-            "Track your arena pool, compare fame levels, and keep your strongest picks within reach.",
-            fame3Box,
-            totalBox,
-            refresh
-        );
-
-        return bodyHeader;
-    }
-
     private HBox createToolbar(){
-        SVGLogo searchLogo = new SVGLogo("M18 11 A7 7 0 1 0 4 11 A7 7 0 1 0 18 11 Z M20 20 L16 16");
-        TextField searchBar = new TextField();
-        searchBar.setPromptText("Search by champion name...");
-        searchBar.getStyleClass().add("searchbar");
-        HBox searchBox = new HBox(searchLogo, searchBar);
-        searchBox.setAlignment(Pos.CENTER_LEFT);
-        searchBox.getStyleClass().add("searchbox");
-
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-
-        ComboBox<String> sortBy = new ComboBox<>(
-            FXCollections.observableArrayList("Name", "Fame", "Games")
-        );
-        sortBy.setValue("Name");
-
-        Label sortLabel = new Label("Sort");
-        HBox sortBox = new HBox(sortLabel, sortBy);
-        sortBox.getStyleClass().add("sortbox");
-        sortBox.setAlignment(Pos.CENTER_LEFT);
-
-
-        Label showLabel = new Label("Show");
-        Button show10 = new Button("10");
-        Button show50 = new Button("50");
-        Button showAll = new Button("All");
-        HBox buttonsBox = new HBox(showLabel, show10, show50, showAll);
-        buttonsBox.setAlignment(Pos.CENTER_LEFT);
-        buttonsBox.getStyleClass().add("buttonsbox");
-
-        
-        HBox toolBar = new HBox(10, searchBox, spacer, sortBox, buttonsBox);
+        HBox toolBar = new HBox(10, createSearchBox(), spacer, createSortBox(), createShowButtons());
         toolBar.setAlignment(Pos.CENTER_LEFT);
         toolBar.getStyleClass().add("toolbar");
 
         return toolBar;
+    }
+
+    private HBox createSearchBox(){
+        SVGLogo searchLogo = new SVGLogo("M18 11 A7 7 0 1 0 4 11 A7 7 0 1 0 18 11 Z M20 20 L16 16");
+
+        TextField searchBar = new TextField();
+        searchBar.setPromptText("Search by champion name...");
+        searchBar.getStyleClass().add("searchbar");
+        
+        HBox searchBox = new HBox(searchLogo, searchBar);
+        searchBox.setAlignment(Pos.CENTER_LEFT);
+        searchBox.getStyleClass().add("searchbox");
+
+        searchBar.setOnKeyPressed(key -> {
+            if(key.getCode() == KeyCode.ENTER){
+                String query = searchBar.getText().strip();
+                searchBar.clear();
+                System.out.println("Searching champion: " + query);
+                
+                try{
+                    Champion champion = this.service.findChampion(query);
+                    championsList.getItems().remove(champion);
+                    championsList.getItems().addFirst(champion);
+                    searchBar.setPromptText("Search by champion name...");
+                }
+                catch(ArenaException e){
+                    System.out.println(e.getMessage());
+                    searchBar.setPromptText(e.getMessage());
+                }
+            }
+        });
+
+        return searchBox;
+    }
+
+    private HBox createSortBox(){
+        ComboBox<String> sortBy = new ComboBox<>(
+            FXCollections.observableArrayList("Name", "Fame", "Games")
+        );
+        sortBy.setValue("Name");
+        sortBy.valueProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                System.out.println("Sorting champions by " + newValue);
+                championsList.getItems().sort(service.getComparator(newValue));
+                championsList.refresh();
+            }
+        });
+
+        Label sortLabel = new Label("Sort");
+
+        HBox sortBox = new HBox(sortLabel, sortBy);
+        sortBox.getStyleClass().add("sortbox");
+        sortBox.setAlignment(Pos.CENTER_LEFT);
+
+        return sortBox;
+    }
+
+    private HBox createShowButtons(){
+        ObjectProperty<Node> active = new SimpleObjectProperty<>();
+        active.addListener((observable, oldValue, newValue) -> {
+            if(oldValue != null) oldValue.getStyleClass().remove("active");
+            if(newValue != null) newValue.getStyleClass().add("active");
+        });
+
+        Label showLabel = new Label("Show");
+        Button show10 = new Button("10");
+        show10.setOnAction(e -> {
+            active.setValue(show10);
+            this.fireEvent(new ShowEvent(ShowEvent.SHOW10));
+        });
+        
+        Button show50 = new Button("50");
+        show50.setOnAction(e -> {
+            active.setValue(show50);
+            this.fireEvent(new ShowEvent(ShowEvent.SHOW50));
+        });
+        
+        Button showAll = new Button("All");
+        showAll.setOnAction(e -> {
+            active.setValue(showAll);
+            this.fireEvent(new ShowEvent(ShowEvent.SHOW));
+        });
+
+        active.setValue(showAll);
+
+        HBox buttonsBox = new HBox(showLabel, show10, show50, showAll);
+        buttonsBox.setAlignment(Pos.CENTER_LEFT);
+        buttonsBox.getStyleClass().add("buttonsbox");
+
+        return buttonsBox;
     }
 
     private HBox createListHeader(){
@@ -144,7 +191,7 @@ public class HomeView extends VBox{
 
     private ListView<Champion> createChampionsList(){
         ListView<Champion> view = new ListView<>(
-            FXCollections.observableArrayList(this.service.getChampions())
+            FXCollections.observableArrayList(service.getChampions())
         );
         
         view.setCellFactory(list -> new ListCell<Champion>(){
@@ -159,12 +206,14 @@ public class HomeView extends VBox{
                     return;
                 }
                 
-                this.card.setChampion(champion);
+                card.setChampion(champion);
                 setGraphic(card);
             }
         });
 
+        VBox.setVgrow(view, Priority.ALWAYS);
         view.getStyleClass().add("championslist");
+
         return view;
     }
 
