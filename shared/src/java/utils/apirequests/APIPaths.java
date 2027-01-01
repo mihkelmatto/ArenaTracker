@@ -40,7 +40,7 @@ public enum APIPaths {
     }
 
     public String value(){
-        return this.value;
+        return value;
     }
 
 }

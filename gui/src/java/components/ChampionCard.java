@@ -28,7 +28,7 @@ public class ChampionCard extends HBox{
         this.setSpacing(10);
         this.setAlignment(Pos.CENTER_LEFT);
 
-        this.championProperty = new SimpleObjectProperty<>(new Champion("Loading", 0));
+        this.championProperty = new SimpleObjectProperty<>(new Champion("Loading", -1));
         this.championProperty.addListener(e -> {
             update();
         });

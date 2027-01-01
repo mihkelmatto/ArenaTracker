@@ -10,13 +10,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Properties {
     @JsonProperty("gameVersion")
-    private String gameVersion;
+    private final String gameVersion;
 
     @JsonProperty("apiKey")
-    private String apiKey;
+    private final String apiKey;
 
     @JsonProperty("lolPath")
-    private String lolPath;
+    private final String lolPath;
 
     private String LCUPort;
     private String LCUKey;
@@ -29,8 +29,8 @@ public class Properties {
         this.gameVersion = gameVersion;
         this.apiKey = apiKey;
         this.lolPath = lolPath;
-        this.LCUPort = "";
-        this.LCUKey = "";
+        this.LCUPort = null;
+        this.LCUKey = null;
     }
 
     public void setLCUPort(String port){
@@ -46,15 +46,15 @@ public class Properties {
     */
 
     public String getGameVersion(){
-        return this.gameVersion;
+        return gameVersion;
     }
 
     public String getApiKey(){
-        return this.apiKey;
+        return apiKey;
     }
 
     public String getLolPath(){
-        return this.lolPath;
+        return lolPath;
     }
 
     public String getLCUPort(){
@@ -63,11 +63,5 @@ public class Properties {
 
     public String getLCUKey(){
         return this.LCUKey;
-    }
-
-    public String toString(){
-        return String.format("""
-            Game version: %s
-            """, this.gameVersion);
     }
 }

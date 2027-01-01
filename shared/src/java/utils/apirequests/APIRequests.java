@@ -53,16 +53,16 @@ class APIRequests {
     }
 
     public byte[] getImage(String uri){
-        return get(uri, "image/*", HttpResponse.BodyHandlers.ofByteArray(), null, this.client); 
+        return get(uri, "image/*", HttpResponse.BodyHandlers.ofByteArray(), null, client); 
     }
 
     public String get(String uri){
-        return get(uri, "application/json", HttpResponse.BodyHandlers.ofString(), null, this.client);
+        return get(uri, "application/json", HttpResponse.BodyHandlers.ofString(), null, client);
     }
 
     public String getLcu(String uri, String auth){
         auth = "Basic " + Base64.getEncoder().encodeToString(("riot:" + auth).getBytes(StandardCharsets.UTF_8));
-        return get(uri, "application/json", HttpResponse.BodyHandlers.ofString(), auth, this.lcuClient);
+        return get(uri, "application/json", HttpResponse.BodyHandlers.ofString(), auth, lcuClient);
     }
 
     private <T> T get(String uri, String accept, HttpResponse.BodyHandler<T> bodyHandler, String auth, HttpClient client){

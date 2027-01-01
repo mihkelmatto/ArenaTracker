@@ -18,6 +18,6 @@ public enum FilePaths {
     }
 
     public String value(){
-        return this.value;
+        return value;
     }
 }

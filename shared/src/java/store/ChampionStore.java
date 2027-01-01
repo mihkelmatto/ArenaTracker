@@ -11,7 +11,9 @@ import utils.exceptions.ChampionNotFoundException;
 */
 
 public interface ChampionStore {
-    public void refreshFame();
+    public boolean readLockFile();
+
+    public boolean refreshFame();
 
     public String setNickname(String name, String nickname) throws ChampionNotFoundException;
 

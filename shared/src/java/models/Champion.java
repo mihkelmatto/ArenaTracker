@@ -37,16 +37,16 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Champion implements Comparable<Champion>{
     @JsonProperty("id")
-    private String id;
+    private final String id;
 
     @JsonProperty("key")
-    private int key;
+    private final int key;
 
     @JsonProperty("image")
-    private String image;
+    private final String image;
 
     @JsonProperty("name")
-    private String name;
+    private final String name;
 
     @JsonProperty("nickname")
     private String nickname;
@@ -89,7 +89,7 @@ public class Champion implements Comparable<Champion>{
         int result = Integer.compare(to.fame, this.fame);
         
         if(result == 0){
-            result = this.name.compareToIgnoreCase(to.name);
+            result = name.compareToIgnoreCase(to.name);
         }
 
         return result;
@@ -97,7 +97,7 @@ public class Champion implements Comparable<Champion>{
 
     @Override
     public String toString(){
-        return String.format("%s | %-16s| nick: %-16s", this.fame, this.name, this.nickname);
+        return String.format("%s | %-16s| nick: %-16s", this.fame, name, this.nickname);
     }
 
     /*
@@ -109,7 +109,7 @@ public class Champion implements Comparable<Champion>{
     }
 
     public void clearNickname(){
-        this.nickname = this.name;
+        this.nickname = name;
     }
 
     public void setFame(int fame){
@@ -121,19 +121,19 @@ public class Champion implements Comparable<Champion>{
     */
 
     public String getId(){
-        return this.id;
+        return id;
     }
 
     public int getKey(){
-        return this.key;
+        return key;
     }
 
     public String getImage(){
-        return this.image;
+        return image;
     }
 
     public String getName(){
-        return this.name;
+        return name;
     }
 
     public String getNickname(){

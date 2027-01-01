@@ -39,6 +39,7 @@ public class FameRefreshedHandler implements EventHandler<ArenaEvent>{
             return;
         }
         refreshing = true;
+        this.refresh.setText("Refreshing...");
         this.refresh.getStyleClass().add("refreshing");
 
         Task<Void> task = new Task<Void>() {
@@ -53,12 +54,16 @@ public class FameRefreshedHandler implements EventHandler<ArenaEvent>{
             this.lvl3.setText(String.valueOf(service.getFame3Count()));
             this.total.setText(String.valueOf(service.getTotalFame()));
             this.championslist.refresh();
+
+            this.refresh.setText("Refresh");
             this.refresh.getStyleClass().remove("refreshing");
             refreshing = false;
         });
 
         task.setOnFailed(failed -> {
-            System.out.println("Fame update failed");
+            System.out.println("Fame update failed: " + failed.getSource().getException());
+
+            this.refresh.setText("Refresh");
             this.refresh.getStyleClass().remove("refreshing");
             refreshing = false;
         });

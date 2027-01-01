@@ -17,22 +17,26 @@ import utils.exceptions.ChampionNotFoundException;
 */
 
 public class ChampionService {
-    private ChampionStore championstore;
+    private final ChampionStore championstore;
 
     public ChampionService(){
         this.championstore = new LocalChampionStore();
     }
 
-    public ChampionService(ChampionStore championstore) {
+    public ChampionService(ChampionStore championstore){
         this.championstore = championstore;
     }
 
-    public void refreshFame(){
-        this.championstore.refreshFame();
+    public boolean refreshFame(){
+        if(!championstore.readLockFile()){
+            return false;
+        }
+        
+        return championstore.refreshFame();
     }
 
     public int getTotalFame(){
-        List<Champion> champions = this.championstore.getChampions();
+        List<Champion> champions = championstore.getChampions();
         int counter = 0;
 
         for(Champion c : champions){
@@ -43,7 +47,7 @@ public class ChampionService {
     }
 
     public int getFame3Count(){
-        List<Champion> champions = this.championstore.getChampions();
+        List<Champion> champions = championstore.getChampions();
         int counter = 0;
 
         for(Champion c : champions){
@@ -64,15 +68,15 @@ public class ChampionService {
             throw new ArenaException("Nickname already exists");
         }
 
-        return this.championstore.setNickname(name, nickname);
+        return championstore.setNickname(name, nickname);
     }
 
     public String clearNickname(String name) throws ArenaException{
-        return this.championstore.clearNickname(name);
+        return championstore.clearNickname(name);
     }
 
     public Champion findChampion(String name) throws ArenaException{
-        Champion champion = this.championstore.findChampion(name);
+        Champion champion = championstore.findChampion(name);
         if(champion == null){
             throw new ChampionNotFoundException();
         }
@@ -81,7 +85,7 @@ public class ChampionService {
     }
 
     public List<Champion> findChampions(String ... names){
-        return this.championstore.findChampions(names);
+        return championstore.findChampions(names);
     }
 
     public List<Champion> findChampions(int fame) throws ArenaException{
@@ -89,11 +93,11 @@ public class ChampionService {
             throw new ArenaException("Fame must be between 0-3");
         }
         
-        return this.championstore.findChampions(fame);
+        return championstore.findChampions(fame);
     }
 
     public List<Champion> getChampions(){
-        return this.championstore.getChampions();
+        return championstore.getChampions();
     }
 
     public Comparator<Champion> getComparator(String by){

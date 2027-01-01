@@ -24,14 +24,15 @@ public class APIClient {
     }
 
     public String getGameVersion(){
-        String response = this.requests.get(APIPaths.VERSIONS.value());
+        String response = requests.get(APIPaths.VERSIONS.value());
 
         if(response == null){
-            return "";
+            return null;
         }
 
         JsonNode node = toJson(response);
         return node.asArray().get(0).asString();
+
     }
     
     public List<Champion> getChampions(String gameVersion){
@@ -40,7 +41,7 @@ public class APIClient {
         );
 
         if(response == null){
-            return new ArrayList<>();
+            return null;
         }
 
         JsonNode node = toJson(response).get("data");
@@ -62,7 +63,7 @@ public class APIClient {
     }
 
     public byte[] getChampionImage(String gameVersion, String imageFull){
-        byte[] response = this.requests.getImage(
+        byte[] response = requests.getImage(
             String.format(APIPaths.IMAGES.value(), gameVersion, imageFull)
         );
 
@@ -80,7 +81,7 @@ public class APIClient {
         );
 
         if(response == null){
-            return "";
+            return null;
         }
 
         JsonNode node = toJson(response);
@@ -93,7 +94,7 @@ public class APIClient {
     }
 
     public int getFame(String championUUID, String port, String auth){
-        String championData = requests.getLcu(
+        String response = requests.getLcu(
             String.format(
                 APIPaths.LCU_CAP_MISSIONS.value(),
                 port,
@@ -104,7 +105,11 @@ public class APIClient {
             auth
         );
 
-        ArrayNode tiers = toJson(championData)
+        if(response == null){
+            return -1;
+        }
+
+        ArrayNode tiers = toJson(response)
             .get("series")
             .asArray()
             .get(0)

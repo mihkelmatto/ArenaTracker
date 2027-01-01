@@ -31,6 +31,6 @@ public class ShowEventHandler implements EventHandler<ShowEvent>{
         int from = Math.min(amount, size);
 
         this.championsList.getItems().remove(from, size);
-        System.out.printf("Showing %s items", championsList.getItems().size());
+        System.out.printf("Showing %s items\n", championsList.getItems().size());
     }
 }

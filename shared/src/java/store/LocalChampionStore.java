@@ -18,45 +18,59 @@ public class LocalChampionStore implements ChampionStore{
     private final FileStorage fileStorage;
     private final APIClient apiclient;
 
-    private Properties properties;
-    private List<Champion> champions;
-    private JsonNode keyUuidMap;
+    private final Properties properties;
+    private final List<Champion> champions;
+    private final JsonNode keyUuidMap;
 
     public LocalChampionStore(){
         this.jsonStorage = new JsonFileStorage();
         this.fileStorage = new FileStorage();
         this.apiclient = new APIClient();
 
-        this.properties = this.jsonStorage.load(FilePaths.PROPERTIES, Properties.class);
-        this.champions = this.jsonStorage.load(FilePaths.CHAMPIONS, new TypeReference<List<Champion>>(){});
-        this.keyUuidMap = this.jsonStorage.load(FilePaths.KEY_UUID, JsonNode.class);
+        this.properties = jsonStorage.load(FilePaths.PROPERTIES, Properties.class);
+        this.champions = jsonStorage.load(FilePaths.CHAMPIONS, new TypeReference<List<Champion>>(){});
+        this.keyUuidMap = jsonStorage.load(FilePaths.KEY_UUID, JsonNode.class);
 
         initProperties();
         initChampions();
+        refreshFame();
+    }
 
-        String latestArenaSeason = this.apiclient.getArenaSeasonUUID(
-            this.properties.getLCUPort(), this.properties.getLCUKey()
+    @Override
+    public boolean readLockFile(){
+        String[] lockfile = fileStorage.getLCUProperties(properties.getLolPath());
+
+        if(lockfile == null){
+            return false;
+        }
+
+        properties.setLCUPort(lockfile[2]);
+        properties.setLCUKey(lockfile[3]);
+
+        String latestArenaSeason = apiclient.getArenaSeasonUUID(
+            properties.getLCUPort(), properties.getLCUKey()
         );
 
         if(!keyUuidMap.get("version").asString().equals(latestArenaSeason)){
             System.out.println("SEASON UUID OUTDATED");
         }
+        
+        return true;
     }
 
     private void initProperties(){
-        if(this.properties == null){
+        if(properties == null){
             System.out.println("Properties not found. Creating a new file. Please edit this to continue");
-            this.properties = new Properties("", "", "");
-            save(FilePaths.PROPERTIES);
+            jsonStorage.save(FilePaths.PROPERTIES, new Properties("", "", ""));
             System.exit(-1);
         }
 
-        if(this.properties.getLolPath().isBlank()){
+        if(properties.getLolPath().isBlank()){
             System.out.println("properties.json: missing lolPath");
             System.exit(-1);
         }
 
-        String currentGameVersion = this.properties.getGameVersion();
+        String currentGameVersion = properties.getGameVersion();
         String latestGameVersion = apiclient.getGameVersion();
 
         if(!latestGameVersion.equals(currentGameVersion)){
@@ -65,46 +79,46 @@ public class LocalChampionStore implements ChampionStore{
             // TODO: handle versions
         }
 
-        String[] lockfile = this.fileStorage.getLCUProperties(this.properties.getLolPath());
-        this.properties.setLCUPort(lockfile[2]);
-        this.properties.setLCUKey(lockfile[3]);
+        readLockFile();
     }
 
     private void initChampions(){
-        if(this.champions == null){
+        if(champions == null){
             System.out.println("Championdata not found. Creating new file.");
-            
-            this.champions = apiclient.getChampions(this.properties.getGameVersion());
-            refreshFame();
-            save(FilePaths.CHAMPIONS);
+            jsonStorage.save(FilePaths.CHAMPIONS, apiclient.getChampions(properties.getGameVersion()));
         }
         
         // TODO: get images in championCard.java?
-        List<Champion> missingImages = fileStorage.getMissingImgList(this.champions);
+        List<Champion> missingImages = fileStorage.getMissingImgList(champions);
         for(Champion c : missingImages){
-            byte[] image = this.apiclient.getChampionImage(this.properties.getGameVersion(), c.getImage());
-            this.fileStorage.saveImage(c.getImage(), image);
+            byte[] image = apiclient.getChampionImage(properties.getGameVersion(), c.getImage());
+            fileStorage.saveImage(c.getImage(), image);
         }
     }
 
     @Override
-    public void refreshFame(){
+    public boolean refreshFame(){
+        String LCUPort = properties.getLCUPort();
+        String LCUKey = properties.getLCUKey();
+
+        if(LCUPort == null || LCUKey == null){
+            System.out.println("Refreshfame failed: missing lockfile values");
+            return false;
+        }
+
         System.out.println("Refreshing fame data");
 
-        for(Champion c : this.champions){
-            int key = c.getKey();
-            String uuid = this.keyUuidMap.get(String.valueOf(key)).asString();
+        for(Champion c : champions){
+            int championKey = c.getKey();
+            String uuid = keyUuidMap.get(String.valueOf(championKey)).asString();
 
-            int fame = this.apiclient.getFame(
-                uuid,
-                this.properties.getLCUPort(),
-                this.properties.getLCUKey());
-
+            int fame = apiclient.getFame(uuid, LCUPort, LCUKey);
             c.setFame(fame);
         }
         
         System.out.println("Fame data refreshed");
         save(FilePaths.CHAMPIONS);
+        return true;
     }
 
     @Override
@@ -135,7 +149,7 @@ public class LocalChampionStore implements ChampionStore{
 
     @Override
     public Champion findChampion(String name){
-        for(Champion c : this.champions){
+        for(Champion c : champions){
             if(name.equalsIgnoreCase(c.getName()) || name.equalsIgnoreCase(c.getNickname())){
                 return c;
             }
@@ -163,7 +177,7 @@ public class LocalChampionStore implements ChampionStore{
     public List<Champion> findChampions(int fame){
         List<Champion> filtered = new ArrayList<>();
 
-        for(Champion c : this.champions){
+        for(Champion c : champions){
             if(c.getFame() == fame){
                 filtered.add(c);
             }
@@ -175,14 +189,14 @@ public class LocalChampionStore implements ChampionStore{
     // this method exists because tests need to prevent saving
     protected void save(FilePaths file){
         switch(file){
-            case PROPERTIES -> this.jsonStorage.save(file, this.properties);
-            case CHAMPIONS -> this.jsonStorage.save(file, this.champions);
+            case PROPERTIES -> jsonStorage.save(file, properties);
+            case CHAMPIONS -> jsonStorage.save(file, champions);
             default -> {}
         }
     }
 
     @Override    
     public List<Champion> getChampions(){
-        return this.champions;
+        return champions;
     }
 }

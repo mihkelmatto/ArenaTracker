@@ -10,7 +10,7 @@ import java.util.Scanner;
 import models.Champion;
 
 public class FileStorage {
-    private File imageDir;
+    private final File imageDir;
 
     public FileStorage(){
         this.imageDir = new File(FilePaths.DIR_IMAGE.value());
@@ -27,7 +27,7 @@ public class FileStorage {
     }
 
     public void saveImage(String filename, byte[] image){
-        File imgFile = new File(this.imageDir, filename);
+        File imgFile = new File(imageDir, filename);
         mkdirs(imgFile, false);
 
         if(image == null){
@@ -48,7 +48,7 @@ public class FileStorage {
         List<Champion> missingList = new ArrayList<>();
 
         for(Champion c : champions){
-            File imgFile = new File(this.imageDir, c.getImage());
+            File imgFile = new File(imageDir, c.getImage());
             
             if(!imgFile.isFile()){
                 missingList.add(c);
@@ -64,11 +64,14 @@ public class FileStorage {
         File file = new File(lolPath, FilePaths.LOCKFILE.value());
 
         if(!file.exists()){
-            System.out.printf("Loading LCU propertied failed: file not found %s\n", file.getAbsolutePath());
+            System.out.println("Loading LCU properties failed: file not found");
+            return null;
         }
 
         try(Scanner sc = new Scanner(file)){
+
             String row = sc.nextLine();
+            System.out.println("File loaded: lockfile");
             return row.strip().split(":");
         }
         catch(IOException e){
