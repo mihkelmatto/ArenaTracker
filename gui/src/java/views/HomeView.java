@@ -10,6 +10,7 @@ import components.SVGLogo;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -24,12 +25,13 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import logic.ChampionService;
 import models.Champion;
-import utils.exceptions.ArenaException;
+import store.ChampionStore;
+import store.LocalChampionStore;
+import utils.ChampionCompare;
 
 public class HomeView extends VBox{
-    private final ChampionService service;
+    private final ChampionStore store;
 
     private final ListView<Champion> championsList;
     private final Label fame3;
@@ -37,11 +39,11 @@ public class HomeView extends VBox{
     private final Button refresh;
 
     public HomeView(){
-        this.service = new ChampionService();
+        this.store = new LocalChampionStore();
         
         this.championsList = createChampionsList();
-        this.fame3 = new Label(String.valueOf(service.getFame3Count()));
-        this.totalFame = new Label(String.valueOf(service.getTotalFame()));
+        this.fame3 = new Label(String.valueOf(store.getFame3Count()));
+        this.totalFame = new Label(String.valueOf(store.getTotalFame()));
         this.refresh = new Button("Refresh");
 
         refresh.setOnAction(e -> {
@@ -59,11 +61,11 @@ public class HomeView extends VBox{
 
         this.addEventHandler(
             ArenaEvent.REFRESH_FAME, 
-            new FameRefreshedHandler(service, championsList, fame3, totalFame, refresh)
+            new FameRefreshedHandler(store, championsList, fame3, totalFame, refresh)
         );
 
         this.addEventHandler(
-            ShowEvent.SHOW, new ShowEventHandler(service, championsList)
+            ShowEvent.SHOW, new ShowEventHandler(store, championsList)
         );
 
         this.getChildren().addAll(bodyHeader, createToolbar(), createListHeader(), championsList);
@@ -101,16 +103,19 @@ public class HomeView extends VBox{
                 searchBar.clear();
                 System.out.println("Searching champion: " + query);
                 
-                try{
-                    Champion champion = this.service.findChampion(query);
-                    championsList.getItems().remove(champion);
-                    championsList.getItems().addFirst(champion);
-                    searchBar.setPromptText("Search by champion name...");
+                Champion champion = store.findChampion(query);
+
+                if(champion == null){
+                    searchBar.setPromptText("Champion not found");
+                    return;
                 }
-                catch(ArenaException e){
-                    System.out.println(e.getMessage());
-                    searchBar.setPromptText(e.getMessage());
-                }
+
+                ObservableList<Champion> obsList = championsList.getItems();
+
+                obsList.removeAll(champion);
+                obsList.addFirst(champion);
+
+                searchBar.setPromptText("Search by champion name...");
             }
         });
 
@@ -125,7 +130,7 @@ public class HomeView extends VBox{
         sortBy.valueProperty().addListener((observable, oldValue, newValue) -> {
             if (newValue != null) {
                 System.out.println("Sorting champions by " + newValue);
-                championsList.getItems().sort(service.getComparator(newValue));
+                championsList.getItems().sort(ChampionCompare.getComparator(newValue));
                 championsList.refresh();
             }
         });
@@ -191,7 +196,7 @@ public class HomeView extends VBox{
 
     private ListView<Champion> createChampionsList(){
         ListView<Champion> view = new ListView<>(
-            FXCollections.observableArrayList(service.getChampions())
+            FXCollections.observableArrayList(store.getChampions())
         );
         
         view.setCellFactory(list -> new ListCell<Champion>(){

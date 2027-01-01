@@ -5,21 +5,21 @@ import javafx.collections.FXCollections;
 import javafx.event.EventHandler;
 import javafx.event.EventType;
 import javafx.scene.control.ListView;
-import logic.ChampionService;
 import models.Champion;
+import store.ChampionStore;
 
 public class ShowEventHandler implements EventHandler<ShowEvent>{
-    private final ChampionService service;
+    private final ChampionStore store;
     private final ListView<Champion> championsList;
 
-    public ShowEventHandler(ChampionService service, ListView<Champion> championsList){
-        this.service = service;
+    public ShowEventHandler(ChampionStore store, ListView<Champion> championsList){
+        this.store = store;
         this.championsList = championsList;
     }
 
     @Override
     public void handle(ShowEvent event){
-        championsList.setItems(FXCollections.observableArrayList(service.getChampions()));
+        championsList.setItems(FXCollections.observableArrayList(store.getChampions()));
         
         int amount = switch (event.getEventType()) {
             case EventType<?> type when type == ShowEvent.SHOW10 -> 10;
@@ -30,7 +30,7 @@ public class ShowEventHandler implements EventHandler<ShowEvent>{
         int size = championsList.getItems().size();
         int from = Math.min(amount, size);
 
-        this.championsList.getItems().remove(from, size);
+        championsList.getItems().remove(from, size);
         System.out.printf("Showing %s items\n", championsList.getItems().size());
     }
 }

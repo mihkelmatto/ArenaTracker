@@ -2,15 +2,16 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Scanner;
 
-import logic.ChampionService;
 import models.Champion;
+import store.ChampionStore;
+import store.LocalChampionStore;
 import utils.exceptions.ArenaException;
 
 public class ArenaTrackerCLI{
-    private ChampionService championService;
+    private final ChampionStore championStore;
 
     public ArenaTrackerCLI(){
-        this.championService = new ChampionService();
+        this.championStore = new LocalChampionStore();
     }
 
     public static void main(String[] args) {
@@ -58,8 +59,7 @@ public class ArenaTrackerCLI{
             case "h" -> showHelp();
             case "q" -> quit();
 
-            case "refresh" -> refreshFame();
-            case "nick" -> nick(input);
+            case "refresh" -> championStore.refreshFame();
             case "show" -> show(input);
             
             default -> System.out.println("Invalid command");
@@ -75,9 +75,6 @@ public class ArenaTrackerCLI{
         q                               save and exit the program
         
         refresh                         refresh fame data
-
-        nick {championname} {nick}      set a champion's nickname (one per champion, can be used as a name for any command)
-        nick {championname} clear       clear a champion's nickname
         
         show {championname} {c2} ...    show champion info (supports multiple name args)
         show all                        show all champions
@@ -87,31 +84,8 @@ public class ArenaTrackerCLI{
         """);
     }
 
-    private void refreshFame(){
-        this.championService.refreshFame();
-    }
-
     private void quit(){
         System.exit(0);
-    }
-
-    private void nick(String ... input) throws ArenaException{
-        if(input.length != 3){
-            throw new ArenaException("Invalid command");
-        }
-
-        String name = input[1];
-
-        if(input[2].equals("clear")){
-            String actualName = this.championService.clearNickname(name);
-            System.out.printf("%s's nickname cleared\n", actualName);
-            return;
-        }
-
-        String nickname = input[2];
-
-        String actualName = this.championService.setNickname(name, nickname);
-        System.out.printf("%s's nickname set to %s\n", actualName, nickname);      
     }
 
     private void show(String ... input) throws ArenaException{
@@ -120,7 +94,7 @@ public class ArenaTrackerCLI{
         }
 
         if(input[1].equals("all")){
-            print(this.championService.getChampions());
+            print(championStore.getChampions());
             return;
         }
 
@@ -129,8 +103,11 @@ public class ArenaTrackerCLI{
                 throw new ArenaException("Invalid command");
             }
             try{
-                int lvl = Integer.valueOf(input[2]);
-                print(this.championService.findChampions(lvl));
+                int fame = Integer.valueOf(input[2]);
+                if(fame < 0 || fame > 3){
+                    throw new ArenaException("Fame must be between 0-3");
+                }
+                print(championStore.findChampions(fame));
                 return;
             }
             catch(NumberFormatException e){
@@ -138,7 +115,7 @@ public class ArenaTrackerCLI{
             }
         }
 
-        List<Champion> champions = this.championService.findChampions(Arrays.copyOfRange(input, 1, input.length));
+        List<Champion> champions = championStore.findChampions(Arrays.copyOfRange(input, 1, input.length));
         print(champions);
     }
 

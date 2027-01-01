@@ -6,11 +6,11 @@ import javafx.event.EventHandler;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import logic.ChampionService;
 import models.Champion;
+import store.ChampionStore;
 
 public class FameRefreshedHandler implements EventHandler<ArenaEvent>{
-    private final ChampionService service;
+    private final ChampionStore store;
     private final ListView<Champion> championslist;
     private final Label lvl3;
     private final Label total;
@@ -19,13 +19,13 @@ public class FameRefreshedHandler implements EventHandler<ArenaEvent>{
     private boolean refreshing;
 
     public FameRefreshedHandler(
-        ChampionService service,
+        ChampionStore store,
         ListView<Champion> championslist,
         Label lvl3,
         Label total,
         Button refresh
     ){
-        this.service = service;
+        this.store = store;
         this.championslist = championslist;
         this.refreshing = false;
         this.lvl3 = lvl3;
@@ -39,32 +39,32 @@ public class FameRefreshedHandler implements EventHandler<ArenaEvent>{
             return;
         }
         refreshing = true;
-        this.refresh.setText("Refreshing...");
-        this.refresh.getStyleClass().add("refreshing");
+        refresh.setText("Refreshing...");
+        refresh.getStyleClass().add("refreshing");
 
         Task<Void> task = new Task<Void>() {
             @Override
             protected Void call() throws Exception{
-                service.refreshFame();
+                store.refreshFame();
                 return null;
             }
         };
 
         task.setOnSucceeded(done -> {
-            this.lvl3.setText(String.valueOf(service.getFame3Count()));
-            this.total.setText(String.valueOf(service.getTotalFame()));
-            this.championslist.refresh();
+            lvl3.setText(String.valueOf(store.getFame3Count()));
+            total.setText(String.valueOf(store.getTotalFame()));
+            championslist.refresh();
 
-            this.refresh.setText("Refresh");
-            this.refresh.getStyleClass().remove("refreshing");
+            refresh.setText("Refresh");
+            refresh.getStyleClass().remove("refreshing");
             refreshing = false;
         });
 
         task.setOnFailed(failed -> {
             System.out.println("Fame update failed: " + failed.getSource().getException());
 
-            this.refresh.setText("Refresh");
-            this.refresh.getStyleClass().remove("refreshing");
+            refresh.setText("Refresh");
+            refresh.getStyleClass().remove("refreshing");
             refreshing = false;
         });
 

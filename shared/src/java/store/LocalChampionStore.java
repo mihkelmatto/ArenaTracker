@@ -8,7 +8,6 @@ import models.Properties;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.JsonNode;
 import utils.apirequests.APIClient;
-import utils.exceptions.ChampionNotFoundException;
 import utils.files.FilePaths;
 import utils.files.FileStorage;
 import utils.files.JsonFileStorage;
@@ -21,6 +20,7 @@ public class LocalChampionStore implements ChampionStore{
     private final Properties properties;
     private final List<Champion> champions;
     private final JsonNode keyUuidMap;
+    private final JsonNode aliasNameMap;
 
     public LocalChampionStore(){
         this.jsonStorage = new JsonFileStorage();
@@ -30,12 +30,14 @@ public class LocalChampionStore implements ChampionStore{
         this.properties = jsonStorage.load(FilePaths.PROPERTIES, Properties.class);
         this.champions = jsonStorage.load(FilePaths.CHAMPIONS, new TypeReference<List<Champion>>(){});
         this.keyUuidMap = jsonStorage.load(FilePaths.KEY_UUID, JsonNode.class);
+        this.aliasNameMap = jsonStorage.load(FilePaths.ALIAS_NAME, JsonNode.class);
 
         initProperties();
         initChampions();
         refreshFame();
     }
 
+    // TODO: check lockfile before refresh
     @Override
     public boolean readLockFile(){
         String[] lockfile = fileStorage.getLCUProperties(properties.getLolPath());
@@ -54,7 +56,7 @@ public class LocalChampionStore implements ChampionStore{
         if(!keyUuidMap.get("version").asString().equals(latestArenaSeason)){
             System.out.println("SEASON UUID OUTDATED");
         }
-        
+
         return true;
     }
 
@@ -122,49 +124,27 @@ public class LocalChampionStore implements ChampionStore{
     }
 
     @Override
-    public String setNickname(String name, String nickname) throws ChampionNotFoundException{
-        Champion target = findChampion(name);
-        if(target == null){
-            throw new ChampionNotFoundException();
-        }
-
-        target.setNickname(nickname);
-        save(FilePaths.CHAMPIONS);
-
-        return target.getName();
-    }
-
-    @Override
-    public String clearNickname(String name) throws ChampionNotFoundException{
-        Champion target = findChampion(name);
-        if(target == null){
-            throw new ChampionNotFoundException();
-        }
-
-        target.clearNickname();
-        save(FilePaths.CHAMPIONS);
-
-        return target.getName();
-    }
-
-    @Override
     public Champion findChampion(String name){
+        JsonNode aliasname = aliasNameMap.get(name);
+        String query = (aliasname == null) ? name : aliasname.toString().replace("\"", "");
+        System.out.println(query);
+
         for(Champion c : champions){
-            if(name.equalsIgnoreCase(c.getName()) || name.equalsIgnoreCase(c.getNickname())){
+            if(query.equalsIgnoreCase(c.getName())){
                 return c;
             }
         }
         
         return null;
     }
-
+    
     @Override    
     public List<Champion> findChampions(String ... names){
         List<Champion> filtered = new ArrayList<>();
-
+        
         for(String name : names){
             Champion champion = findChampion(name);
-
+            
             if(champion != null){
                 filtered.add(champion);
             }
@@ -172,7 +152,7 @@ public class LocalChampionStore implements ChampionStore{
         
         return filtered;
     }
-
+    
     @Override    
     public List<Champion> findChampions(int fame){
         List<Champion> filtered = new ArrayList<>();
@@ -184,6 +164,29 @@ public class LocalChampionStore implements ChampionStore{
         }
 
         return filtered;
+    }
+
+    public int getTotalFame(){
+        int counter = 0;
+
+        for(Champion c : champions){
+            counter += c.getFame();
+        }
+
+        return counter;
+    }
+
+    public int getFame3Count(){
+        int counter = 0;
+
+        for(Champion c : champions){
+            int fame = c.getFame();
+            if(fame == 3){
+                counter++;
+            }
+        }
+
+        return counter;
     }
 
     // this method exists because tests need to prevent saving

@@ -2,7 +2,6 @@ package store;
 
 import java.util.List;
 import models.Champion;
-import utils.exceptions.ChampionNotFoundException;
 
 /*
     Loads, stores, saves, edits champion data.
@@ -15,15 +14,15 @@ public interface ChampionStore {
 
     public boolean refreshFame();
 
-    public String setNickname(String name, String nickname) throws ChampionNotFoundException;
-
-    public String clearNickname(String name) throws ChampionNotFoundException;
-
     public Champion findChampion(String name);
-    
+
     public List<Champion> findChampions(String ... names);
     
     public List<Champion> findChampions(int fame);
+
+    public int getTotalFame();
+
+    public int getFame3Count();
     
     public List<Champion> getChampions();
 }

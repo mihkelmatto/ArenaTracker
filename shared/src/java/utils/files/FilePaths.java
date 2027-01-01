@@ -1,7 +1,8 @@
 package utils.files;
 
 public enum FilePaths {
-    KEY_UUID("key-uuid-mapping.json"),
+    KEY_UUID("key-uuid.json"),
+    ALIAS_NAME("alias-name.json"),
     CHAMPIONS("championdata.json"),
     PROPERTIES("properties.json"),
     LOCKFILE("lockfile"),

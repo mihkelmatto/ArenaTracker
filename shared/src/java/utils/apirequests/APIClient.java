@@ -56,7 +56,7 @@ public class APIClient {
             String name = championData.get("name").asString();
             String image = championData.get("image").get("full").asString();
 
-            championsList.add(new Champion(id, key, image, name, name, 0, 0));
+            championsList.add(new Champion(id, key, image, name, 0, 0));
         }
 
         return championsList;
