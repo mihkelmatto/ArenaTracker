@@ -1,16 +1,17 @@
 package views;
 
 import components.ChampionCard;
+import eventhandlers.ChampionSearchEventHandler;
 import eventhandlers.FameRefreshedHandler;
 import eventhandlers.ShowEventHandler;
 import events.ArenaEvent;
+import events.ChampionSearchEvent;
 import events.ShowEvent;
 import components.BodyHeader;
-import components.SVGLogo;
+import components.SearchBar;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -19,8 +20,6 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
-import javafx.scene.input.KeyCode;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -79,47 +78,21 @@ public class HomeView extends VBox{
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        HBox toolBar = new HBox(10, createSearchBox(), spacer, createSortBox(), createShowButtons());
+        SearchBar searchbar = new SearchBar();
+        searchbar.setPromptText("Search by champion name");
+
+        ChampionSearchEventHandler handler = new ChampionSearchEventHandler(
+            store, searchbar, championsList.getItems()
+        );
+
+        searchbar.addEventHandler(ChampionSearchEvent.SEARCH, handler);
+        searchbar.addEventHandler(ChampionSearchEvent.PREVIEW, handler);
+
+        HBox toolBar = new HBox(10, searchbar, spacer, createSortBox(), createShowButtons());
         toolBar.setAlignment(Pos.CENTER_LEFT);
         toolBar.getStyleClass().add("toolbar");
 
         return toolBar;
-    }
-
-    private HBox createSearchBox(){
-        SVGLogo searchLogo = new SVGLogo("M18 11 A7 7 0 1 0 4 11 A7 7 0 1 0 18 11 Z M20 20 L16 16");
-
-        TextField searchBar = new TextField();
-        searchBar.setPromptText("Search by champion name...");
-        searchBar.getStyleClass().add("searchbar");
-        
-        HBox searchBox = new HBox(searchLogo, searchBar);
-        searchBox.setAlignment(Pos.CENTER_LEFT);
-        searchBox.getStyleClass().add("searchbox");
-
-        searchBar.setOnKeyPressed(key -> {
-            if(key.getCode() == KeyCode.ENTER){
-                String query = searchBar.getText().strip();
-                searchBar.clear();
-                System.out.println("Searching champion: " + query);
-                
-                Champion champion = store.findChampion(query);
-
-                if(champion == null){
-                    searchBar.setPromptText("Champion not found");
-                    return;
-                }
-
-                ObservableList<Champion> obsList = championsList.getItems();
-
-                obsList.removeAll(champion);
-                obsList.addFirst(champion);
-
-                searchBar.setPromptText("Search by champion name...");
-            }
-        });
-
-        return searchBox;
     }
 
     private HBox createSortBox(){

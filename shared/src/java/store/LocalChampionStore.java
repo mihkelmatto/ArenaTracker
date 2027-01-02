@@ -127,7 +127,7 @@ public class LocalChampionStore implements ChampionStore{
     public Champion findChampion(String name){
         JsonNode aliasname = aliasNameMap.get(name);
         String query = (aliasname == null) ? name : aliasname.toString().replace("\"", "");
-        System.out.println(query);
+        System.out.println("Searching champion: " + query);
 
         for(Champion c : champions){
             if(query.equalsIgnoreCase(c.getName())){
